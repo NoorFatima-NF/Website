@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Heritage Guild | Product Discovery</title>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&amp;family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-primary-fixed-variant": "#005228",
+                    "surface-tint": "#0f6d39",
+                    "surface-container": "#f0eded",
+                    "error": "#ba1a1a",
+                    "on-secondary": "#ffffff",
+                    "secondary-container": "#e1e1c9",
+                    "on-primary-fixed": "#00210c",
+                    "primary": "#004b24",
+                    "on-secondary-fixed": "#1b1d0e",
+                    "surface-container-highest": "#e5e2e1",
+                    "on-secondary-fixed-variant": "#474836",
+                    "on-surface": "#1c1b1b",
+                    "surface-container-lowest": "#ffffff",
+                    "tertiary-fixed": "#ffdea6",
+                    "on-tertiary": "#ffffff",
+                    "on-surface-variant": "#3f4940",
+                    "inverse-surface": "#313030",
+                    "on-tertiary-container": "#ffc550",
+                    "outline": "#6f7a6f",
+                    "on-tertiary-fixed": "#271900",
+                    "tertiary-fixed-dim": "#f7bd48",
+                    "primary-fixed": "#9ff6b4",
+                    "primary-container": "#006633",
+                    "on-primary-container": "#8ce1a1",
+                    "on-primary": "#ffffff",
+                    "secondary-fixed-dim": "#c8c8b0",
+                    "on-error-container": "#93000a",
+                    "surface-dim": "#dcd9d9",
+                    "inverse-on-surface": "#f3f0ef",
+                    "error-container": "#ffdad6",
+                    "tertiary": "#553c00",
+                    "primary-fixed-dim": "#84d999",
+                    "on-error": "#ffffff",
+                    "inverse-primary": "#84d999",
+                    "on-secondary-container": "#636451",
+                    "surface-container-low": "#f6f3f2",
+                    "tertiary-container": "#735200",
+                    "surface-variant": "#e5e2e1",
+                    "surface": "#fcf9f8",
+                    "secondary": "#5e604d",
+                    "on-tertiary-fixed-variant": "#5d4200",
+                    "outline-variant": "#bfc9bd",
+                    "surface-container-high": "#eae7e7",
+                    "surface-bright": "#fcf9f8",
+                    "background": "#fcf9f8",
+                    "on-background": "#1c1b1b",
+                    "secondary-fixed": "#e4e4cc"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "gutter": "24px",
+                    "section-gap": "80px",
+                    "margin-desktop": "40px",
+                    "margin-mobile": "16px",
+                    "base": "8px",
+                    "container-max": "1280px"
+            },
+            "fontFamily": {
+                    "headline-md-mobile": ["Playfair Display"],
+                    "display-lg-mobile": ["Playfair Display"],
+                    "label-caps": ["Inter"],
+                    "headline-md": ["Playfair Display"],
+                    "title-sm": ["Inter"],
+                    "body-md": ["Inter"],
+                    "display-lg": ["Playfair Display"]
+            },
+            "fontSize": {
+                    "headline-md-mobile": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                    "display-lg-mobile": ["32px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                    "label-caps": ["12px", {"lineHeight": "1.0", "letterSpacing": "0.1em", "fontWeight": "700"}],
+                    "headline-md": ["32px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                    "title-sm": ["18px", {"lineHeight": "1.5", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                    "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .custom-scrollbar::-webkit-scrollbar { width: 4px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #bfc9bd; border-radius: 10px; }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body-md selection:bg-primary-fixed selection:text-on-primary-fixed">
+<!-- Top Navigation Bar -->
+<header class="bg-surface sticky top-0 z-50 flex justify-between items-center w-full px-margin-desktop py-base max-w-container-max mx-auto border-none">
+<div class="flex items-center gap-base">
+<h1 class="font-display-lg text-display-lg text-primary tracking-tight">Heritage Guild</h1>
+</div>
+<nav class="hidden md:flex items-center gap-gutter">
+<a class="text-on-surface-variant font-body-md text-body-md hover:text-primary transition-colors duration-300" href="#">Pottery</a>
+<a class="text-on-surface-variant font-body-md text-body-md hover:text-primary transition-colors duration-300" href="#">Textiles</a>
+<a class="text-on-surface-variant font-body-md text-body-md hover:text-primary transition-colors duration-300" href="#">Leather</a>
+<a class="text-on-surface-variant font-body-md text-body-md hover:text-primary transition-colors duration-300" href="#">Artisans</a>
+<a class="text-on-surface-variant font-body-md text-body-md hover:text-primary transition-colors duration-300" href="#">Our Story</a>
+</nav>
+<div class="flex items-center gap-gutter">
+<div class="relative hidden lg:block">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline">search</span>
+<input class="pl-10 pr-4 py-2 bg-surface-container-low border-none rounded-lg focus:ring-1 focus:ring-primary w-64 text-body-md" placeholder="Search crafts..." type="text"/>
+</div>
+<div class="flex items-center gap-base">
+<button class="p-2 text-on-surface-variant hover:text-primary transition-all">
+<span class="material-symbols-outlined">account_circle</span>
+</button>
+<button class="p-2 text-on-surface-variant hover:text-primary transition-all relative">
+<span class="material-symbols-outlined">shopping_bag</span>
+<span class="absolute top-1 right-1 w-2 h-2 bg-primary rounded-full"></span>
+</button>
+</div>
+</div>
+</header>
+<main class="max-w-container-max mx-auto px-margin-desktop py-base md:py-margin-desktop min-h-screen">
+<!-- Breadcrumbs & Sort -->
+<div class="flex flex-col md:flex-row md:items-end justify-between mb-section-gap gap-base">
+<div>
+<nav class="flex items-center gap-2 mb-2 text-label-caps font-label-caps text-on-surface-variant uppercase tracking-widest">
+<a class="hover:text-primary" href="#">Home</a>
+<span class="material-symbols-outlined text-[14px]">chevron_right</span>
+<a class="hover:text-primary" href="#">Collections</a>
+<span class="material-symbols-outlined text-[14px]">chevron_right</span>
+<span class="text-primary">Hand-carved Woodwork</span>
+</nav>
+<h2 class="font-headline-md text-headline-md text-on-surface">124 items found in Woodwork</h2>
+</div>
+<div class="flex items-center gap-4">
+<label class="font-label-caps text-label-caps text-on-surface-variant">SORT BY</label>
+<select class="bg-transparent border-b border-outline-variant font-title-sm text-title-sm py-1 focus:border-primary focus:ring-0 outline-none transition-all cursor-pointer">
+<option>Popularity</option>
+<option>Newest First</option>
+<option>Price: Low to High</option>
+<option>Price: High to Low</option>
+</select>
+</div>
+</div>
+<div class="flex flex-col md:flex-row gap-gutter">
+<!-- Sidebar Filters -->
+<aside class="w-full md:w-64 flex-shrink-0 space-y-gutter">
+<!-- Price Filter -->
+<div class="p-base bg-surface-container-low rounded-xl border border-outline-variant/30">
+<h3 class="font-title-sm text-title-sm mb-4">Price Range</h3>
+<div class="space-y-4">
+<input class="w-full accent-primary h-1 bg-outline-variant rounded-full appearance-none cursor-pointer" max="100000" min="0" type="range"/>
+<div class="flex justify-between text-label-caps font-label-caps text-on-surface-variant">
+<span>PKR 0</span>
+<span>PKR 100K+</span>
+</div>
+</div>
+</div>
+<!-- Region Filter -->
+<div>
+<h3 class="font-title-sm text-title-sm mb-4 border-b border-outline-variant pb-2">Source Region</h3>
+<div class="flex flex-wrap gap-2">
+<button class="px-4 py-2 rounded-full border border-outline-variant text-label-caps font-label-caps hover:border-primary hover:text-primary transition-all bg-surface">Punjab</button>
+<button class="px-4 py-2 rounded-full border border-primary text-on-primary bg-primary-container text-label-caps font-label-caps">Sindh</button>
+<button class="px-4 py-2 rounded-full border border-outline-variant text-label-caps font-label-caps hover:border-primary hover:text-primary transition-all bg-surface">KPK</button>
+<button class="px-4 py-2 rounded-full border border-outline-variant text-label-caps font-label-caps hover:border-primary hover:text-primary transition-all bg-surface">Balochistan</button>
+<button class="px-4 py-2 rounded-full border border-outline-variant text-label-caps font-label-caps hover:border-primary hover:text-primary transition-all bg-surface">Gilgit</button>
+</div>
+</div>
+<!-- Category Filter -->
+<div>
+<h3 class="font-title-sm text-title-sm mb-4 border-b border-outline-variant pb-2">Craft Type</h3>
+<ul class="space-y-3">
+<li class="flex items-center gap-2 group cursor-pointer">
+<div class="w-4 h-4 border border-outline rounded-sm group-hover:border-primary flex items-center justify-center">
+<div class="w-2 h-2 bg-primary scale-0 group-hover:scale-100 transition-transform"></div>
+</div>
+<span class="text-body-md text-on-surface-variant group-hover:text-primary transition-colors">Wood Inlay (Mustakbal)</span>
+</li>
+<li class="flex items-center gap-2 group cursor-pointer">
+<div class="w-4 h-4 border border-primary rounded-sm flex items-center justify-center">
+<div class="w-2 h-2 bg-primary scale-100"></div>
+</div>
+<span class="text-body-md text-primary font-bold">Chinioti Carving</span>
+</li>
+<li class="flex items-center gap-2 group cursor-pointer">
+<div class="w-4 h-4 border border-outline rounded-sm group-hover:border-primary flex items-center justify-center">
+<div class="w-2 h-2 bg-primary scale-0 group-hover:scale-100 transition-transform"></div>
+</div>
+<span class="text-body-md text-on-surface-variant group-hover:text-primary transition-colors">Lacquered Wood</span>
+</li>
+</ul>
+</div>
+<!-- Artisan Status -->
+<div class="p-4 bg-secondary-container rounded-xl flex items-center gap-4">
+<span class="material-symbols-outlined text-on-secondary-container" style="font-variation-settings: 'FILL' 1;">verified_user</span>
+<p class="font-label-caps text-label-caps text-on-secondary-container">Only show certified master artisans</p>
+<input checked="" class="rounded border-none text-primary focus:ring-0 w-5 h-5 ml-auto" type="checkbox"/>
+</div>
+</aside>
+<!-- Product Grid -->
+<div class="flex-grow">
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-gutter">
+<!-- Product Card 1 -->
+<div class="group flex flex-col h-full bg-surface border border-outline-variant/30 rounded-lg overflow-hidden hover:shadow-sm transition-all duration-500">
+<div class="relative aspect-[4/5] overflow-hidden bg-surface-container-low">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="A detailed close-up of a hand-carved dark walnut wooden jewelry box with intricate traditional Pakistani floral patterns. The lighting is soft and directional, highlighting the texture of the grain and the precision of the carving. The background is a clean, neutral cream, creating a high-end editorial aesthetic. The overall mood is sophisticated, authentic, and luxurious." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAizu-yg0kqhdf5io0qVfkqhytAx4FBDfetI3HOaH2dKU-UA7-cNR4nJP4_kxrRDLd_d5VUhl6mhT6CtxuO3Ya7QhaE2yu9HBEzej-i9ijh_nhi75rya14NzPxvsgKlpu5GbQztaM6EVE1htoJw-v7qOh5UXPL3WotQw6RkMi3sFpABvrkR8abcIqybPR3_VraXSsem8RtGc5tpjvLyIbJI7UAWNiy6HUdJzRkx-TCeZsDU36cNK2pTo9kT3wGxjj_V0eCNGNm4baQ"/>
+<div class="absolute top-4 left-4">
+<div class="flex items-center gap-1 px-3 py-1 bg-white/90 backdrop-blur-sm text-tertiary-container rounded-full shadow-sm">
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">stars</span>
+<span class="text-label-caps font-label-caps text-[10px]">CERTIFIED HANDMADE</span>
+</div>
+</div>
+<button class="absolute bottom-4 right-4 p-3 bg-white text-primary rounded-full shadow-lg translate-y-12 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-300">
+<span class="material-symbols-outlined">add_shopping_cart</span>
+</button>
+</div>
+<div class="p-6 flex flex-col flex-grow">
+<div class="flex justify-between items-start mb-2">
+<span class="text-label-caps font-label-caps text-on-surface-variant uppercase tracking-widest">Sindh • Chiniot</span>
+<span class="material-symbols-outlined text-outline cursor-pointer hover:text-error transition-colors">favorite</span>
+</div>
+<h3 class="font-headline-md text-[20px] mb-1 group-hover:text-primary transition-colors">Master-Carved Walnut Jewelry Box</h3>
+<p class="text-body-md text-on-surface-variant mb-4">By Artisan <span class="text-on-surface font-semibold underline decoration-primary/30">Haji Muhammad Anwar</span></p>
+<div class="mt-auto pt-4 border-t border-outline-variant/30 flex justify-between items-center">
+<span class="font-bold text-title-sm text-on-surface">PKR 14,500</span>
+<div class="flex items-center gap-1 text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px] text-tertiary">star</span>
+<span class="text-label-caps font-label-caps">4.9</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Product Card 2 -->
+<div class="group flex flex-col h-full bg-surface border border-outline-variant/30 rounded-lg overflow-hidden hover:shadow-sm transition-all duration-500">
+<div class="relative aspect-[4/5] overflow-hidden bg-surface-container-low">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="A beautifully crafted wooden pedestal table featuring elaborate Chinioti carvings on its base. The wood is a deep mahogany with a soft satin finish that glows under warm, elegant studio lighting. The setting is a minimal, airy living room with a focus on artisanal heritage. The composition is clean and focused, emphasizing the master craftsmanship of the woodwork." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCU8SFawfpHtzD0U04RAZezqyyh83Hz6DNdkyLV06xUiAM8SEZaeMeY6cD8PWzGw3xdJJG19EhiTrYi2sQMO4kD7oqUTjiGF-AU1wHwnT3Z9tjUZmCsLGIlG7XVupfC8SLIQP-pi_qu8j1yzruSSJQAMbg9T-8cgrHOqNCGAXUas7e4d6-vlhKea0ySd4MyWE9QKjg5Yzjz8CgRJ7JXNVx5lHHNpe4Q7JaakH2YMUELOuk_5kGedH2JVS8Np-cs_-NDwnn1X-LqKHY"/>
+<div class="absolute top-4 left-4">
+<div class="flex items-center gap-1 px-3 py-1 bg-white/90 backdrop-blur-sm text-tertiary-container rounded-full shadow-sm">
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">stars</span>
+<span class="text-label-caps font-label-caps text-[10px]">CERTIFIED HANDMADE</span>
+</div>
+</div>
+<button class="absolute bottom-4 right-4 p-3 bg-white text-primary rounded-full shadow-lg translate-y-12 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-300">
+<span class="material-symbols-outlined">add_shopping_cart</span>
+</button>
+</div>
+<div class="p-6 flex flex-col flex-grow">
+<div class="flex justify-between items-start mb-2">
+<span class="text-label-caps font-label-caps text-on-surface-variant uppercase tracking-widest">Punjab • Chiniot</span>
+<span class="material-symbols-outlined text-outline cursor-pointer hover:text-error transition-colors">favorite</span>
+</div>
+<h3 class="font-headline-md text-[20px] mb-1 group-hover:text-primary transition-colors">Arched Carved Side Table</h3>
+<p class="text-body-md text-on-surface-variant mb-4">By Artisan <span class="text-on-surface font-semibold underline decoration-primary/30">Arshad Ali</span></p>
+<div class="mt-auto pt-4 border-t border-outline-variant/30 flex justify-between items-center">
+<span class="font-bold text-title-sm text-on-surface">PKR 42,000</span>
+<div class="flex items-center gap-1 text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px] text-tertiary">star</span>
+<span class="text-label-caps font-label-caps">5.0</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Product Card 3 -->
+<div class="group flex flex-col h-full bg-surface border border-outline-variant/30 rounded-lg overflow-hidden hover:shadow-sm transition-all duration-500">
+<div class="relative aspect-[4/5] overflow-hidden bg-surface-container-low">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="A collection of hand-turned Sheesham wood bowls, varying in size, stacked neatly on a rustic but clean surface. The natural wood grain is vivid and organic, showing the beautiful imperfections of handmade art. The lighting is natural and bright, suggesting a sunny afternoon in a master woodworker's workshop. The palette is dominated by warm wood tones and earthy browns against a soft white background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDE4pP3eFDNOs0MTnjWWIYXYAUnIm0ehcXr5KeY6zbYrxL_tgu4mWCQExX9mP7c4QodKDW2LS00H0JN-MnfTsvyw7ZIt-Y3cgl5hry-ZhZm4pzLw0ksQeG7AzbL8xRZCJH91PLuITI-HYEZ6tk6CvPTBxlJ5fn8gztpbE_gBrObKcXhcS8T4KZWWfzEI-zhjmVksiUYmG0EYrFR5abHqehfpm0EFoUfgcivRCLbMym_PK6valMK1BKfG6FFM0w5aosIqG_JRR4Q17g"/>
+<div class="absolute bottom-4 right-4 p-3 bg-white text-primary rounded-full shadow-lg translate-y-12 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-300">
+<span class="material-symbols-outlined">add_shopping_cart</span>
+</div>
+<div class="p-6 flex flex-col flex-grow">
+<div class="flex justify-between items-start mb-2">
+<span class="text-label-caps font-label-caps text-on-surface-variant uppercase tracking-widest">KPK • Peshawar</span>
+<span class="material-symbols-outlined text-outline cursor-pointer hover:text-error transition-colors">favorite</span>
+</div>
+<h3 class="font-headline-md text-[20px] mb-1 group-hover:text-primary transition-colors">Nest of Sheesham Bowls</h3>
+<p class="text-body-md text-on-surface-variant mb-4">By Artisan <span class="text-on-surface font-semibold underline decoration-primary/30">Ziauddin Khan</span></p>
+<div class="mt-auto pt-4 border-t border-outline-variant/30 flex justify-between items-center">
+<span class="font-bold text-title-sm text-on-surface">PKR 8,900</span>
+<div class="flex items-center gap-1 text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px] text-tertiary">star</span>
+<span class="text-label-caps font-label-caps">4.8</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Product Card 4 -->
+<div class="group flex flex-col h-full bg-surface border border-outline-variant/30 rounded-lg overflow-hidden hover:shadow-sm transition-all duration-500">
+<div class="relative aspect-[4/5] overflow-hidden bg-surface-container-low">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="A spectacular hand-carved wooden wall panel featuring Islamic geometric motifs and arabesque designs. The piece is made of light-colored cedar wood and is displayed against a stark, modern gallery wall. Soft dramatic lighting creates shadows that emphasize the depth and multi-layered nature of the carving. The mood is one of cultural reverence and artistic mastery." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDiBULwvYDmRzDQbpVx5W-szGhluvpM_hZgmSPLCtKSZxQ-tyn8_4P0l5wHuLG1e59CnrhN9eJSMguNtUrgUGxHOgwyjHGgesenJsNynVVrZ3qO19hsY2aX0nrZR4L5eABt_AToZyg6Z6lIikHz2J5MRBikQAozUR8ZSfJuubRg4_Rf6YDNhPjirt6rsY1RUfnMB8cLPfBacIzRH7gD9NemNhzm0PYVUYsrMUH9Cab-1AwYJbyic9dO8ZVBpY5xUKdYRZPxLwnvReQ"/>
+<div class="absolute top-4 left-4">
+<div class="flex items-center gap-1 px-3 py-1 bg-white/90 backdrop-blur-sm text-tertiary-container rounded-full shadow-sm">
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">stars</span>
+<span class="text-label-caps font-label-caps text-[10px]">CERTIFIED HANDMADE</span>
+</div>
+</div>
+<button class="absolute bottom-4 right-4 p-3 bg-white text-primary rounded-full shadow-lg translate-y-12 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-300">
+<span class="material-symbols-outlined">add_shopping_cart</span>
+</button>
+</div>
+<div class="p-6 flex flex-col flex-grow">
+<div class="flex justify-between items-start mb-2">
+<span class="text-label-caps font-label-caps text-on-surface-variant uppercase tracking-widest">Balochistan • Quetta</span>
+<span class="material-symbols-outlined text-outline cursor-pointer hover:text-error transition-colors">favorite</span>
+</div>
+<h3 class="font-headline-md text-[20px] mb-1 group-hover:text-primary transition-colors">Geometric Cedar Wall Relief</h3>
+<p class="text-body-md text-on-surface-variant mb-4">By Artisan <span class="text-on-surface font-semibold underline decoration-primary/30">Mir Baloch</span></p>
+<div class="mt-auto pt-4 border-t border-outline-variant/30 flex justify-between items-center">
+<span class="font-bold text-title-sm text-on-surface">PKR 28,000</span>
+<div class="flex items-center gap-1 text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px] text-tertiary">star</span>
+<span class="text-label-caps font-label-caps">4.7</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Product Card 5 -->
+<div class="group flex flex-col h-full bg-surface border border-outline-variant/30 rounded-lg overflow-hidden hover:shadow-sm transition-all duration-500">
+<div class="relative aspect-[4/5] overflow-hidden bg-surface-container-low">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="A minimalist set of hand-polished wooden kitchen utensils, including spoons and spatulas, made from reclaimed rosewood. The utensils are smooth and have a deep rich color. They are showcased on a white marble surface in a bright, modern kitchen environment. The aesthetic is clean, sustainable, and highly curated, focusing on the simple beauty of natural materials." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC2HIW2NfeFUN7FLDIzuCSvpQSfDAZ6aYwsBNHBxDTG0QPYDjzju13qKSSakT3lty4PkNqZyML_dbCxu5udvn4EV1nglmoIVs_fYqWTcu5NJDp8hOyxbPMc2Cqe8TgluQq77TkxtrLCkoKMlwDuVhqlXndtcPnUqc0fHRsYI44h1PaM8eBtsCh1Rd7mEnW-X3glTLxRWuSagxdnATnV8A-fhK7yv9IEpRy9X1RJH-t8XLcVGkwMkJhhE9OeY-WuFPi0SAZD5GsfrDs"/>
+<button class="absolute bottom-4 right-4 p-3 bg-white text-primary rounded-full shadow-lg translate-y-12 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-300">
+<span class="material-symbols-outlined">add_shopping_cart</span>
+</button>
+</div>
+<div class="p-6 flex flex-col flex-grow">
+<div class="flex justify-between items-start mb-2">
+<span class="text-label-caps font-label-caps text-on-surface-variant uppercase tracking-widest">Sindh • Karachi</span>
+<span class="material-symbols-outlined text-outline cursor-pointer hover:text-error transition-colors">favorite</span>
+</div>
+<h3 class="font-headline-md text-[20px] mb-1 group-hover:text-primary transition-colors">Hand-Polished Rosewood Utensils</h3>
+<p class="text-body-md text-on-surface-variant mb-4">By Artisan <span class="text-on-surface font-semibold underline decoration-primary/30">Fatima Bano</span></p>
+<div class="mt-auto pt-4 border-t border-outline-variant/30 flex justify-between items-center">
+<span class="font-bold text-title-sm text-on-surface">PKR 4,200</span>
+<div class="flex items-center gap-1 text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px] text-tertiary">star</span>
+<span class="text-label-caps font-label-caps">5.0</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Product Card 6 -->
+<div class="group flex flex-col h-full bg-surface border border-outline-variant/30 rounded-lg overflow-hidden hover:shadow-sm transition-all duration-500">
+<div class="relative aspect-[4/5] overflow-hidden bg-surface-container-low">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="A pair of beautifully lacquered wooden vases from the Multan region, featuring vibrant traditional 'Kashi-kari' style patterns in gold and turquoise. The vases are positioned in a sunlit corner of an upscale gallery. The lighting is warm and invites the viewer to touch the glossy surface. The composition is artistic and emphasizes the fusion of ancient lacquer techniques with modern home decor." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC0ELxTWgWDwHYWIj0psPQde_1jCz2uxG-21EXa29AMXKByHCVuSgO6Z7t8l3KP59V7KKQUzj3MRa7nTrs5TM26Q7WXR91YSIpNQtOd5U2I4F3cmS-4c_2k_LxoisHdglKThLueRWE6jfvx70ZSzVVCFdl9OZD95TTii7X1c0O0XTvNBJ68QlZTRllD3guPvgrxpVR9k35He7uMti40w-z8ABtSQKsES7sJEyYIFI__AabrGY9g1C3HAJN8oRLAJfi-JxbqlRwI3Bc"/>
+<div class="absolute top-4 left-4">
+<div class="flex items-center gap-1 px-3 py-1 bg-white/90 backdrop-blur-sm text-tertiary-container rounded-full shadow-sm">
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">stars</span>
+<span class="text-label-caps font-label-caps text-[10px]">CERTIFIED HANDMADE</span>
+</div>
+</div>
+<button class="absolute bottom-4 right-4 p-3 bg-white text-primary rounded-full shadow-lg translate-y-12 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-300">
+<span class="material-symbols-outlined">add_shopping_cart</span>
+</button>
+</div>
+<div class="p-6 flex flex-col flex-grow">
+<div class="flex justify-between items-start mb-2">
+<span class="text-label-caps font-label-caps text-on-surface-variant uppercase tracking-widest">Punjab • Multan</span>
+<span class="material-symbols-outlined text-outline cursor-pointer hover:text-error transition-colors">favorite</span>
+</div>
+<h3 class="font-headline-md text-[20px] mb-1 group-hover:text-primary transition-colors">Lacquered Wood Art Vases</h3>
+<p class="text-body-md text-on-surface-variant mb-4">By Artisan <span class="text-on-surface font-semibold underline decoration-primary/30">Shaheen Crafts</span></p>
+<div class="mt-auto pt-4 border-t border-outline-variant/30 flex justify-between items-center">
+<span class="font-bold text-title-sm text-on-surface">PKR 18,750</span>
+<div class="flex items-center gap-1 text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px] text-tertiary">star</span>
+<span class="text-label-caps font-label-caps">4.9</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Pagination -->
+<div class="mt-section-gap flex justify-center items-center gap-gutter">
+<button class="p-3 rounded-full border border-outline-variant text-on-surface-variant hover:text-primary hover:border-primary transition-all">
+<span class="material-symbols-outlined">west</span>
+</button>
+<div class="flex items-center gap-2">
+<button class="w-10 h-10 flex items-center justify-center rounded-full bg-primary text-on-primary font-bold">1</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container transition-colors">2</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container transition-colors">3</button>
+<span class="text-on-surface-variant">...</span>
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container transition-colors">12</button>
+</div>
+<button class="p-3 rounded-full border border-outline-variant text-on-surface-variant hover:text-primary hover:border-primary transition-all">
+<span class="material-symbols-outlined">east</span>
+</button>
+</div>
+</div>
+</div>
+</div></main>
+<!-- Footer -->
+<footer class="bg-secondary-fixed text-on-secondary-fixed-variant mt-section-gap">
+<div class="max-w-container-max mx-auto px-margin-desktop py-section-gap grid grid-cols-1 md:grid-cols-4 gap-gutter">
+<div class="col-span-1 md:col-span-1">
+<h2 class="font-headline-md text-headline-md text-on-secondary-fixed mb-4">Heritage Guild</h2>
+<p class="text-body-md text-on-secondary-fixed-variant mb-6">Bridging ancient Pakistani craftsmanship with contemporary global luxury. Every piece tells a story of generations.</p>
+<div class="flex gap-4">
+<a class="w-10 h-10 rounded-full border border-on-secondary-fixed-variant/30 flex items-center justify-center hover:bg-on-secondary-fixed-variant hover:text-white transition-all" href="#"><span class="material-symbols-outlined">public</span></a>
+<a class="w-10 h-10 rounded-full border border-on-secondary-fixed-variant/30 flex items-center justify-center hover:bg-on-secondary-fixed-variant hover:text-white transition-all" href="#"><span class="material-symbols-outlined">share</span></a>
+</div>
+</div>
+<div>
+<h4 class="font-label-caps text-label-caps mb-6 text-on-secondary-fixed">EXPLORE</h4>
+<ul class="space-y-4">
+<li><a class="text-body-md hover:text-primary underline-offset-4 hover:underline" href="#">Ceramics</a></li>
+<li><a class="text-body-md hover:text-primary underline-offset-4 hover:underline" href="#">Woven Textiles</a></li>
+<li><a class="text-body-md hover:text-primary underline-offset-4 hover:underline" href="#">Brass &amp; Metal</a></li>
+<li><a class="text-body-md hover:text-primary underline-offset-4 hover:underline" href="#">Artisan Profiles</a></li>
+</ul>
+</div>
+<div>
+<h4 class="font-label-caps text-label-caps mb-6 text-on-secondary-fixed">CUSTOMER CARE</h4>
+<ul class="space-y-4">
+<li><a class="text-body-md hover:text-primary underline-offset-4 hover:underline" href="#">Shipping Policy</a></li>
+<li><a class="text-body-md hover:text-primary underline-offset-4 hover:underline" href="#">Authenticity Card</a></li>
+<li><a class="text-body-md hover:text-primary underline-offset-4 hover:underline" href="#">Contact Us</a></li>
+<li><a class="text-body-md hover:text-primary underline-offset-4 hover:underline" href="#">FAQ</a></li>
+</ul>
+</div>
+<div>
+<h4 class="font-label-caps text-label-caps mb-6 text-on-secondary-fixed">THE GUILD</h4>
+<p class="text-body-md mb-4">Join our community for early access to limited edition drops.</p>
+<div class="flex gap-2">
+<input class="flex-grow bg-white/20 border-none rounded-lg p-3 text-body-md focus:ring-1 focus:ring-primary" placeholder="Email address" type="email"/>
+<button class="bg-primary text-on-primary px-4 rounded-lg">Join</button>
+</div>
+</div>
+</div>
+<div class="max-w-container-max mx-auto px-margin-desktop py-8 border-t border-on-secondary-fixed-variant/10 flex flex-col md:flex-row justify-between items-center gap-4">
+<p class="font-body-md text-on-secondary-fixed-variant">© 2024 Heritage Guild. Supporting Pakistani Artisans.</p>
+<div class="flex flex-wrap justify-center gap-6">
+<span class="text-label-caps font-label-caps text-on-secondary-fixed-variant">JazzCash &amp; EasyPaisa Accepted</span>
+<span class="text-label-caps font-label-caps text-on-secondary-fixed-variant">Worldwide Shipping</span>
+<a class="text-label-caps font-label-caps hover:text-primary" href="#">Privacy Policy</a>
+</div>
+</div>
+</footer>
+<!-- WhatsApp FAB -->
+<a class="fixed bottom-8 right-8 w-14 h-14 bg-[#25D366] text-white rounded-full flex items-center justify-center shadow-2xl hover:scale-110 transition-transform z-50 group" href="https://wa.me/92000000000">
+<svg class="feather feather-message-circle" fill="none" height="28" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="28" xmlns="http://www.w3.org/2000/svg"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 1 1-7.6-4.7 8.38 8.38 0 0 1 3.8.9L21 11.5z"></path></svg>
+<span class="absolute right-full mr-4 bg-white text-on-surface px-4 py-2 rounded-lg shadow-lg opacity-0 group-hover:opacity-100 whitespace-nowrap text-label-caps pointer-events-none transition-opacity">Contact an Artisan</span>
+</a>
+<script>
+        // Micro-interactions and filter behavior
+        document.querySelectorAll('select').forEach(select => {
+            select.addEventListener('change', (e) => {
+                console.log('Sorting updated to:', e.target.value);
+                // In a real app, this would trigger a re-fetch/filter
+            });
+        });
+
+        // Simple region filter toggle
+        document.querySelectorAll('aside button').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const isSelected = btn.classList.contains('bg-primary-container');
+                if (!isSelected) {
+                    // Reset others in the same group (simulated)
+                    btn.parentElement.querySelectorAll('button').forEach(b => {
+                        b.classList.remove('bg-primary-container', 'text-on-primary', 'border-primary');
+                        b.classList.add('bg-surface', 'text-on-surface-variant', 'border-outline-variant');
+                    });
+                    btn.classList.add('bg-primary-container', 'text-on-primary', 'border-primary');
+                    btn.classList.remove('bg-surface', 'text-on-surface-variant', 'border-outline-variant');
+                }
+            });
+        });
+    </script>
+</body></html>

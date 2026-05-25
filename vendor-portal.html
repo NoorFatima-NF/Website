@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <meta name="description" content="Manage your active inventory, process incoming customer orders, review store analytics, and withdraw store earnings on the Heritage Guild Artisan Portal."/>
+    <title>Vendor Dashboard | Heritage Guild</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&amp;family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .sidebar-active {
+            font-variation-settings: 'FILL' 1;
+        }
+    </style>
+    <!-- Core Application References -->
+    <link rel="stylesheet" href="app.css"/>
+    <script src="app.js"></script>
+</head>
+<body class="bg-background text-on-surface font-body-md selection:bg-primary-fixed-dim selection:text-on-primary-fixed">
+    <!-- SideNavBar Component -->
+    <aside class="fixed left-0 top-0 h-full z-40 flex flex-col bg-surface-container border-r border-outline-variant w-64 md:flex hidden">
+        <div class="px-6 py-10">
+            <a href="index.html" class="font-headline-md text-headline-md text-primary tracking-tight">Heritage Guild</a>
+            <div class="mt-8 flex items-center gap-3">
+                <img alt="Artisan Profile" class="w-12 h-12 rounded-full border border-outline-variant object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDdmaChzGjp7rvUfZ1mSwblVXCQtPSuLtdp3IG-6z2I1g-wX7HvGt8i_rfS6H2eMdPnD9XM_feUeQuF-yHeP21glMRR8wHh8wyJYaDcKSU7Z4GqCJSKV0nj3jcKZaRCXvgpTX4qTQH5tp1WbFySJMsPK-hQ6zfthTGRxMualTWZQk1NVUbjx70Xc0YUftlXF3hRQOZ8_Ldyv3miti9WMr5AQmtMqdQlAaD5zjZDssVMQJCQkAobCaIPhqPsYMJTOnlnUYggLG3k43o"/>
+                <div>
+                    <p class="font-title-sm text-sm font-semibold text-on-surface">Multan Ceramics</p>
+                    <p class="font-label-caps text-label-caps text-on-surface-variant uppercase text-[10px]">Verified Artisan Store</p>
+                </div>
+            </div>
+        </div>
+        <nav class="flex-1 space-y-1 mt-4">
+            <a class="bg-secondary-container text-on-secondary-container rounded-lg px-4 py-3 mx-2 flex items-center gap-3 transition-transform active:scale-95 cursor-pointer" href="#">
+                <span class="material-symbols-outlined sidebar-active">dashboard</span>
+                <span class="font-label-caps text-label-caps">Dashboard</span>
+            </a>
+            <a class="text-on-surface-variant hover:bg-secondary-fixed-dim px-4 py-3 mx-2 rounded-lg flex items-center gap-3 transition-all" href="discovery.html">
+                <span class="material-symbols-outlined">storefront</span>
+                <span class="font-label-caps text-label-caps">View Store</span>
+            </a>
+            <a class="text-on-surface-variant hover:bg-secondary-fixed-dim px-4 py-3 mx-2 rounded-lg flex items-center gap-3 transition-all" href="buyer-dashboard.html">
+                <span class="material-symbols-outlined">account_circle</span>
+                <span class="font-label-caps text-label-caps">Buyer Panel</span>
+            </a>
+        </nav>
+        <div class="px-2 pb-8 space-y-1">
+            <button onclick="openAddProductModal()" class="w-full bg-primary text-on-primary font-label-caps text-label-caps py-4 rounded-lg mb-4 hover:opacity-90 transition-opacity font-bold shadow-xs">
+                Add New Product
+            </button>
+            <a class="text-on-surface-variant hover:bg-secondary-fixed-dim px-4 py-3 rounded-lg flex items-center gap-3 transition-all" href="index.html">
+                <span class="material-symbols-outlined">logout</span>
+                <span class="font-label-caps text-label-caps">Sign Out</span>
+            </a>
+        </div>
+    </aside>
+
+    <!-- Main Content Canvas -->
+    <main class="md:ml-64 min-h-screen">
+        <!-- Top Header for Context -->
+        <header class="w-full bg-surface-container-low px-margin-desktop py-6 flex justify-between items-center max-w-container-max mx-auto border-b border-outline-variant/30">
+            <h2 class="font-headline-md text-headline-md text-on-surface">Vendor Overview</h2>
+            <div class="flex items-center gap-4">
+                <div class="hidden md:flex bg-surface-container-highest px-4 py-2 rounded-full items-center gap-2 border border-outline-variant">
+                    <span class="material-symbols-outlined text-primary scale-75">search</span>
+                    <input id="orders-search-input" class="bg-transparent border-none focus:ring-0 font-body-md text-body-md w-48 text-sm" placeholder="Search orders..." type="text"/>
+                </div>
+                <span class="material-symbols-outlined text-on-surface-variant p-2 cursor-pointer hover:bg-surface-variant rounded-full transition-colors">notifications</span>
+                <span class="material-symbols-outlined text-on-surface-variant p-2 cursor-pointer hover:bg-surface-variant rounded-full transition-colors" onclick="window.location.reload();">account_circle</span>
+            </div>
+        </header>
+
+        <div class="px-margin-desktop py-8 max-w-container-max mx-auto space-y-12">
+            <!-- Bento Stats Grid -->
+            <section class="grid grid-cols-1 md:grid-cols-4 gap-gutter">
+                <div class="md:col-span-2 bg-primary-container p-8 rounded-xl text-on-primary-container shadow-sm flex flex-col justify-between min-h-[180px]">
+                    <div>
+                        <p class="font-label-caps text-label-caps opacity-80 mb-2">TOTAL STORE REVENUE</p>
+                        <h3 id="total-revenue-stats" class="font-display-lg text-[40px] font-bold">PKR 0</h3>
+                    </div>
+                    <div class="flex items-center gap-2 text-primary-fixed text-sm">
+                        <span class="material-symbols-outlined">trending_up</span>
+                        <span class="font-body-md">Real-time sales integration</span>
+                    </div>
+                </div>
+                <div class="bg-surface-container-high p-8 rounded-xl shadow-sm border border-outline-variant/30 flex flex-col justify-between">
+                    <div>
+                        <p class="font-label-caps text-label-caps text-on-surface-variant mb-2">ACTIVE ORDERS</p>
+                        <h3 id="active-orders-stats" class="font-headline-md text-headline-md font-bold">0</h3>
+                    </div>
+                    <p class="text-on-surface-variant text-sm font-body-md">Awaiting artisan dispatch</p>
+                </div>
+                <div class="bg-secondary-fixed p-8 rounded-xl shadow-sm border border-outline-variant/30 flex flex-col justify-between">
+                    <div>
+                        <p class="font-label-caps text-label-caps text-on-secondary-fixed-variant mb-2">STORE VISITS</p>
+                        <h3 class="font-headline-md text-headline-md font-bold">1,842</h3>
+                    </div>
+                    <p class="text-on-secondary-fixed-variant text-sm font-body-md">Last 7 days</p>
+                </div>
+            </section>
+
+            <!-- Earnings & Payout Section -->
+            <section class="grid grid-cols-1 lg:grid-cols-3 gap-gutter">
+                <div class="lg:col-span-1 bg-surface-container-low p-8 rounded-xl border border-outline-variant/30 flex flex-col justify-between h-full shadow-xs">
+                    <div>
+                        <h4 class="font-title-sm text-title-sm mb-6 font-semibold">Current Earnings</h4>
+                        <div class="space-y-4">
+                            <div>
+                                <p class="font-label-caps text-label-caps text-on-surface-variant">AVAILABLE BALANCE</p>
+                                <p id="available-balance-text" class="text-2xl font-bold text-primary">PKR 45,200</p>
+                            </div>
+                            <div>
+                                <p class="font-label-caps text-label-caps text-on-surface-variant">PENDING CLEARANCE</p>
+                                <p class="text-xl font-semibold text-on-surface opacity-60">PKR 12,800</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mt-8 space-y-3">
+                        <button onclick="withdrawAction('Bank')" class="w-full bg-primary text-on-primary py-4 rounded-lg font-label-caps text-label-caps hover:opacity-90 transition-all font-semibold">Withdraw via Bank</button>
+                        <button onclick="withdrawAction('JazzCash')" class="w-full border border-primary text-primary py-4 rounded-lg font-label-caps text-label-caps hover:bg-primary-fixed transition-all flex items-center justify-center gap-2 bg-surface font-semibold">
+                            Withdraw via Wallet
+                        </button>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-2 bg-surface p-8 rounded-xl border border-outline-variant/30 shadow-sm overflow-hidden flex flex-col justify-between">
+                    <div>
+                        <div class="flex justify-between items-center mb-6">
+                            <h4 class="font-title-sm text-title-sm font-semibold">Payout History</h4>
+                            <button onclick="showToast('Loading full payout reports...', 'info')" class="text-primary font-label-caps text-[10px] uppercase underline tracking-widest font-bold">View All Reports</button>
+                        </div>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left">
+                                <thead class="border-b border-outline-variant">
+                                    <tr>
+                                        <th class="py-4 font-label-caps text-label-caps text-on-surface-variant">DATE</th>
+                                        <th class="py-4 font-label-caps text-label-caps text-on-surface-variant">METHOD</th>
+                                        <th class="py-4 font-label-caps text-label-caps text-on-surface-variant text-right">AMOUNT</th>
+                                        <th class="py-4 font-label-caps text-label-caps text-on-surface-variant text-right">STATUS</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="payouts-tbody" class="font-body-md text-on-surface divide-y divide-outline-variant/30">
+                                    <!-- Dynamic payout history rows -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Product Management Table Section -->
+            <section class="bg-surface p-8 rounded-xl border border-outline-variant/30 shadow-sm">
+                <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-8">
+                    <div>
+                        <h4 class="font-title-sm text-title-sm font-semibold">Active Inventory</h4>
+                        <p id="inventory-count-text" class="text-on-surface-variant text-sm font-body-md">Loading inventory...</p>
+                    </div>
+                    <button onclick="openAddProductModal()" class="bg-primary text-on-primary px-6 py-3 rounded-lg flex items-center gap-2 font-label-caps text-label-caps transition-transform hover:scale-105 active:scale-95 shadow-sm font-bold">
+                        <span class="material-symbols-outlined text-sm">add</span> Add New Product
+                    </button>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead class="bg-surface-container-low">
+                            <tr>
+                                <th class="p-4 font-label-caps text-label-caps text-on-surface-variant">PRODUCT DETAILS</th>
+                                <th class="p-4 font-label-caps text-label-caps text-on-surface-variant">CATEGORY</th>
+                                <th class="p-4 font-label-caps text-label-caps text-on-surface-variant">STOCK</th>
+                                <th class="p-4 font-label-caps text-label-caps text-on-surface-variant">PRICE</th>
+                                <th class="p-4 font-label-caps text-label-caps text-on-surface-variant text-right">ACTIONS</th>
+                            </tr>
+                        </thead>
+                        <tbody id="inventory-tbody" class="divide-y divide-outline-variant/30">
+                            <!-- Active products render here -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+
+        <!-- Footer Shared Component Implementation -->
+        <footer class="w-full py-section-gap px-margin-desktop grid grid-cols-1 md:grid-cols-4 gap-gutter max-w-container-max mx-auto bg-secondary-fixed text-on-secondary-fixed-variant border-t border-outline-variant">
+            <div class="space-y-4">
+                <h2 class="font-headline-md text-headline-md text-on-secondary-fixed">Heritage Guild</h2>
+                <p class="font-body-md text-body-md text-on-secondary-fixed-variant">Connecting the hands that weave, mold, and craft with the hearts that appreciate authenticity.</p>
+            </div>
+            <div class="flex flex-col gap-4">
+                <h5 class="font-label-caps text-label-caps text-on-secondary-fixed">VENDOR PORTAL</h5>
+                <a class="font-body-md hover:text-primary underline transition-colors" href="vendor-portal.html">Seller Dashboard</a>
+                <a class="font-body-md hover:text-primary underline transition-colors" href="artisan.html">Artisan Standards</a>
+            </div>
+            <div class="flex flex-col gap-4">
+                <h5 class="font-label-caps text-label-caps text-on-secondary-fixed">PAYMENT &amp; TRUST</h5>
+                <p class="font-body-md">JazzCash &amp; EasyPaisa Accepted</p>
+                <p class="font-body-md">Worldwide Shipping</p>
+            </div>
+            <div class="flex flex-col gap-4">
+                <h5 class="font-label-caps text-label-caps text-on-secondary-fixed">LEGAL</h5>
+                <a class="font-body-md hover:text-primary underline transition-colors" href="discovery.html">Privacy Policy</a>
+                <a class="font-body-md hover:text-primary underline transition-colors" href="discovery.html">Terms of Service</a>
+                <p class="mt-auto font-label-caps text-[10px]">© 2026 Heritage Guild. Supporting Pakistani Artisans.</p>
+            </div>
+        </footer>
+    </main>
+
+    <!-- Floating Add Product Dialog Modal (Integrated Custom Overlay) -->
+    <div id="add-product-modal" class="fixed inset-0 z-50 flex items-center justify-center hidden modal-backdrop duration-300">
+        <div class="modal-content w-full max-w-2xl p-8 rounded-2xl shadow-2xl relative animate-fade-in-up max-h-[90vh] overflow-y-auto custom-scrollbar">
+            <button onclick="closeAddProductModal()" class="material-symbols-outlined absolute top-4 right-4 text-on-surface-variant hover:text-primary cursor-pointer text-2xl">close</button>
+            <h3 class="font-headline-md text-2xl text-primary mb-6 font-semibold">List a New Masterpiece</h3>
+            <form id="add-product-form" onsubmit="event.preventDefault(); submitNewProduct();" class="space-y-6">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="space-y-1">
+                        <label class="font-label-caps text-[10px] text-on-surface-variant uppercase tracking-wider block">Product Name</label>
+                        <input id="new-prod-name" class="w-full p-3 border border-outline rounded-lg bg-surface focus:ring-1 focus:ring-primary outline-none" placeholder="e.g. Traditional Ceramic Urn" type="text" required/>
+                    </div>
+                    <div class="space-y-1">
+                        <label class="font-label-caps text-[10px] text-on-surface-variant uppercase tracking-wider block">Category</label>
+                        <select id="new-prod-category" class="w-full p-3 border border-outline rounded-lg bg-surface focus:ring-1 focus:ring-primary outline-none">
+                            <option value="Pottery">Pottery</option>
+                            <option value="Textiles">Textiles</option>
+                            <option value="Leather">Leather</option>
+                            <option value="Woodwork">Woodwork</option>
+                        </select>
+                    </div>
+                    <div class="space-y-1">
+                        <label class="font-label-caps text-[10px] text-on-surface-variant uppercase tracking-wider block">Subcategory</label>
+                        <input id="new-prod-sub" class="w-full p-3 border border-outline rounded-lg bg-surface focus:ring-1 focus:ring-primary outline-none" placeholder="e.g. Vases, Shawls, Decor" type="text" required/>
+                    </div>
+                    <div class="space-y-1">
+                        <label class="font-label-caps text-[10px] text-on-surface-variant uppercase tracking-wider block">Stock Quantity</label>
+                        <input id="new-prod-stock" class="w-full p-3 border border-outline rounded-lg bg-surface focus:ring-1 focus:ring-primary outline-none" min="1" value="10" type="number" required/>
+                    </div>
+                    <div class="space-y-1">
+                        <label class="font-label-caps text-[10px] text-on-surface-variant uppercase tracking-wider block">Price (PKR)</label>
+                        <input id="new-prod-price" class="w-full p-3 border border-outline rounded-lg bg-surface focus:ring-1 focus:ring-primary outline-none" min="500" placeholder="Price in Rs." type="number" required/>
+                    </div>
+                    <div class="space-y-1">
+                        <label class="font-label-caps text-[10px] text-on-surface-variant uppercase tracking-wider block">Source Province</label>
+                        <select id="new-prod-region" class="w-full p-3 border border-outline rounded-lg bg-surface focus:ring-1 focus:ring-primary outline-none">
+                            <option value="Punjab">Punjab</option>
+                            <option value="Sindh">Sindh</option>
+                            <option value="KPK">KPK</option>
+                            <option value="Balochistan">Balochistan</option>
+                            <option value="Kashmir">Kashmir</option>
+                        </select>
+                    </div>
+                    <div class="space-y-1">
+                        <label class="font-label-caps text-[10px] text-on-surface-variant uppercase tracking-wider block">Origin City</label>
+                        <input id="new-prod-origin" class="w-full p-3 border border-outline rounded-lg bg-surface focus:ring-1 focus:ring-primary outline-none" placeholder="e.g. Multan, Hala, Peshawar" type="text" required/>
+                    </div>
+                    <div class="space-y-1">
+                        <label class="font-label-caps text-[10px] text-on-surface-variant uppercase tracking-wider block">Image Asset URL</label>
+                        <input id="new-prod-image" class="w-full p-3 border border-outline rounded-lg bg-surface focus:ring-1 focus:ring-primary outline-none" placeholder="Paste image link, or leave empty for default" type="url"/>
+                    </div>
+                </div>
+                <div class="space-y-1">
+                    <label class="font-label-caps text-[10px] text-on-surface-variant uppercase tracking-wider block">Story Description</label>
+                    <textarea id="new-prod-desc" class="w-full p-3 border border-outline rounded-lg bg-surface focus:ring-1 focus:ring-primary outline-none h-24" placeholder="Detail the legacy and materials of this handcrafted masterpiece..." required></textarea>
+                </div>
+                <div class="flex items-center gap-3">
+                    <input id="new-prod-certified" class="rounded border-outline text-primary focus:ring-primary w-5 h-5 cursor-pointer" type="checkbox" checked/>
+                    <label for="new-prod-certified" class="text-sm font-semibold text-on-surface-variant cursor-pointer">Certified Handmade Seal</label>
+                </div>
+                <div class="pt-4 border-t border-outline-variant/30 flex justify-end gap-4">
+                    <button type="button" onclick="closeAddProductModal()" class="px-6 py-3 rounded-lg border border-outline text-on-surface-variant hover:bg-surface-container font-semibold transition-all">Cancel</button>
+                    <button type="submit" class="px-8 py-3 rounded-lg bg-primary text-on-primary font-semibold hover:opacity-90 shadow-sm transition-all">Publish Product</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const vendorName = "Multan Ceramics";
+            let defaultBalance = 45200;
+
+            // Fetch elements
+            const totalRevenueStats = document.getElementById("total-revenue-stats");
+            const activeOrdersStats = document.getElementById("active-orders-stats");
+            const availableBalanceText = document.getElementById("available-balance-text");
+            
+            const inventoryTbody = document.getElementById("inventory-tbody");
+            const inventoryCountText = document.getElementById("inventory-count-text");
+            const payoutsTbody = document.getElementById("payouts-tbody");
+
+            // Mock payouts seed in memory
+            let payouts = [
+                { date: "Oct 24, 2026", method: "Habib Bank Ltd", amount: 32000, status: "Completed" },
+                { date: "Oct 15, 2026", method: "JazzCash", amount: 18500, status: "Completed" }
+            ];
+
+            // Render stats and inventory
+            window.syncVendorDashboard = function() {
+                const products = getProducts();
+                const orders = getOrders();
+
+                // 1. Calculate sales of Multan Ceramics items
+                let totalRevenue = 0;
+                let activeOrdersCount = 0;
+
+                orders.forEach(o => {
+                    let orderHasVendorProduct = false;
+                    o.items.forEach(item => {
+                        const originalProduct = products.find(p => p.id === item.productId);
+                        // Check if the item belongs to Multan Ceramics
+                        if (originalProduct && originalProduct.artisan === vendorName) {
+                            totalRevenue += (item.price * item.quantity);
+                            orderHasVendorProduct = true;
+                        }
+                    });
+
+                    if (orderHasVendorProduct && o.status !== "Delivered") {
+                        activeOrdersCount++;
+                    }
+                });
+
+                // Display calculations
+                totalRevenueStats.innerText = `PKR ${totalRevenue.toLocaleString()}`;
+                activeOrdersStats.innerText = activeOrdersCount;
+
+                // Sync balance display
+                availableBalanceText.innerText = `PKR ${defaultBalance.toLocaleString()}`;
+
+                // 2. Render inventory items
+                const vendorProducts = products.filter(p => p.artisan === vendorName);
+                inventoryCountText.innerText = `Showing ${vendorProducts.length} of ${vendorProducts.length} products`;
+
+                inventoryTbody.innerHTML = "";
+                vendorProducts.forEach(p => {
+                    // Stock badge
+                    let stockBadge = "";
+                    if (p.stock <= 0) {
+                        stockBadge = `
+                            <div class="flex items-center gap-2">
+                                <span class="w-2 h-2 rounded-full bg-error"></span>
+                                <span class="font-body-md text-error font-semibold">Out of Stock</span>
+                            </div>
+                        `;
+                    } else if (p.stock <= 3) {
+                        stockBadge = `
+                            <div class="flex items-center gap-2">
+                                <span class="w-2 h-2 rounded-full bg-tertiary-container"></span>
+                                <span class="font-body-md text-tertiary font-semibold">Low Stock (${p.stock})</span>
+                            </div>
+                        `;
+                    } else {
+                        stockBadge = `
+                            <div class="flex items-center gap-2">
+                                <span class="w-2 h-2 rounded-full bg-primary"></span>
+                                <span class="font-body-md">${p.stock} in stock</span>
+                            </div>
+                        `;
+                    }
+
+                    const tr = document.createElement("tr");
+                    tr.className = "hover:bg-surface-container-low/50 transition-colors group animate-fade-in-up";
+                    tr.innerHTML = `
+                        <td class="p-4 flex items-center gap-4">
+                            <img class="w-16 h-16 rounded-lg object-cover border border-outline-variant/30" alt="${p.name}" src="${p.image}"/>
+                            <div>
+                                <p class="font-title-sm text-on-surface font-semibold">${p.name}</p>
+                                <p class="text-xs text-on-surface-variant font-body-md">SKU: MC-${p.id.toUpperCase()}</p>
+                            </div>
+                        </td>
+                        <td class="p-4 font-body-md text-on-surface-variant italic">${p.category}</td>
+                        <td class="p-4">${stockBadge}</td>
+                        <td class="p-4 font-title-sm text-primary font-semibold">PKR ${p.price.toLocaleString()}</td>
+                        <td class="p-4 text-right">
+                            <div class="flex justify-end gap-2">
+                                <button onclick="deleteProductAction('${p.id}')" class="p-2 hover:bg-error/10 rounded-lg transition-colors text-error" title="Delete product"><span class="material-symbols-outlined text-[20px]">delete</span></button>
+                            </div>
+                        </td>
+                    `;
+                    inventoryTbody.appendChild(tr);
+                });
+
+                // 3. Render Payouts Table
+                payoutsTbody.innerHTML = "";
+                payouts.forEach(p => {
+                    const iconName = p.method.includes("Bank") ? "account_balance" : "smartphone";
+                    payoutsTbody.innerHTML += `
+                        <tr>
+                            <td class="py-4">${p.date}</td>
+                            <td class="py-4 flex items-center gap-2">
+                                <span class="material-symbols-outlined text-primary scale-75">${iconName}</span>
+                                ${p.method}
+                            </td>
+                            <td class="py-4 text-right font-semibold">PKR ${p.amount.toLocaleString()}</td>
+                            <td class="py-4 text-right">
+                                <span class="bg-primary-container/10 text-primary px-3 py-1 rounded-full text-xs font-bold uppercase tracking-tighter">${p.status}</span>
+                            </td>
+                        </tr>
+                    `;
+                });
+            }
+
+            // Withdraw triggers
+            window.withdrawAction = function(method) {
+                if (defaultBalance <= 0) {
+                    showToast("Insufficient balance for withdrawal.", "error");
+                    return;
+                }
+
+                const amount = defaultBalance; // Withdraw all available balance
+                defaultBalance = 0;
+                
+                // Add to payout history
+                payouts.unshift({
+                    date: new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }),
+                    method: method === 'Bank' ? 'Habib Bank Ltd' : 'JazzCash Wallet',
+                    amount: amount,
+                    status: 'Completed'
+                });
+
+                showToast(`Withdrawal of PKR ${amount.toLocaleString()} initiated!`, "success");
+                syncVendorDashboard();
+            }
+
+            // Delete item action
+            window.deleteProductAction = function(id) {
+                let products = getProducts();
+                const p = products.find(prod => prod.id === id);
+                if (confirm(`Are you sure you want to delete ${p.name} from the catalog?`)) {
+                    products = products.filter(prod => prod.id !== id);
+                    saveProducts(products);
+                    showToast(`${p.name} deleted from catalog.`, "info");
+                    syncVendorDashboard();
+                }
+            }
+
+            // Modal Handlers
+            const addProductModal = document.getElementById("add-product-modal");
+            const addProductForm = document.getElementById("add-product-form");
+
+            window.openAddProductModal = function() {
+                addProductModal.classList.remove("hidden");
+                document.body.style.overflow = "hidden"; // disable scroll
+            }
+
+            window.closeAddProductModal = function() {
+                addProductModal.classList.add("hidden");
+                document.body.style.overflow = ""; // enable scroll
+                addProductForm.reset();
+            }
+
+            // Submit product
+            window.submitNewProduct = function() {
+                const name = document.getElementById("new-prod-name").value.trim();
+                const category = document.getElementById("new-prod-category").value;
+                const subCategory = document.getElementById("new-prod-sub").value.trim();
+                const stock = parseInt(document.getElementById("new-prod-stock").value);
+                const price = parseFloat(document.getElementById("new-prod-price").value);
+                const region = document.getElementById("new-prod-region").value;
+                const origin = document.getElementById("new-prod-origin").value.trim();
+                const description = document.getElementById("new-prod-desc").value.trim();
+                const certified = document.getElementById("new-prod-certified").checked;
+                
+                let image = document.getElementById("new-prod-image").value.trim();
+                if (!image) {
+                    // Fallback default ceramic image
+                    image = "https://lh3.googleusercontent.com/aida-public/AB6AXuDWld6X4HY9p7L_ghSnoc45lPZUNOv7r_2Ia7Lvg0-jfTVluR04e7rGdQHOiC_AXr1m24ZR3E2IWxL0Ha-cX4EW4ULfXI6u1fpdGWRS5CY_-Y_uJFtdACL4rkclMcEdBsU8Shla436RdYBhYmKEVR_BcoLB9jCx5RJTIVaeyYmSUscgK7K-CZnklzsmDzsGfLBVdfNKQJIpjYCOasXEQr0koL6YKTilnE1wwCyH5UmSLAB2WZ9wn-DjqZ3VQPftVLA6VLAfSl0_5SQ";
+                }
+
+                const newProduct = {
+                    id: `prod-${Date.now()}`,
+                    name,
+                    category,
+                    subCategory,
+                    price,
+                    region,
+                    origin,
+                    artisan: vendorName,
+                    rating: 5.0,
+                    reviews: 0,
+                    stock,
+                    image,
+                    certified,
+                    details: description
+                };
+
+                const products = getProducts();
+                products.push(newProduct);
+                saveProducts(products);
+
+                showToast(`Listings updated: ${name} is live!`, "success");
+                closeAddProductModal();
+                syncVendorDashboard();
+            }
+
+            // Sync search query in orders
+            const ordersSearch = document.getElementById("orders-search-input");
+            ordersSearch.addEventListener("input", (e) => {
+                const query = e.target.value.toLowerCase().trim();
+                showToast(`Searching orders for: "${query}" (Simulated)`, "info");
+            });
+
+            // Initial dashboard execution
+            syncVendorDashboard();
+        });
+    </script>
+</body>
+</html>

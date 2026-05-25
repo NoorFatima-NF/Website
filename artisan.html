@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <meta name="description" content="Meet the master builders of Pakistan's heritage. Explore Multan Ceramics storefront and follow the stories of our generations of Kashi-Kari artisans."/>
+    <title>Heritage Guild | Multan Ceramics Storefront</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&amp;family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-primary-fixed-variant": "#005228",
+                    "surface-tint": "#0f6d39",
+                    "surface-container": "#f0eded",
+                    "error": "#ba1a1a",
+                    "on-secondary": "#ffffff",
+                    "secondary-container": "#e1e1c9",
+                    "on-primary-fixed": "#00210c",
+                    "primary": "#004b24",
+                    "on-secondary-fixed": "#1b1d0e",
+                    "surface-container-highest": "#e5e2e1",
+                    "on-secondary-fixed-variant": "#474836",
+                    "on-surface": "#1c1b1b",
+                    "surface-container-lowest": "#ffffff",
+                    "tertiary-fixed": "#ffdea6",
+                    "on-tertiary": "#ffffff",
+                    "on-surface-variant": "#3f4940",
+                    "inverse-surface": "#313030",
+                    "on-tertiary-container": "#ffc550",
+                    "outline": "#6f7a6f",
+                    "on-tertiary-fixed": "#271900",
+                    "tertiary-fixed-dim": "#f7bd48",
+                    "primary-fixed": "#9ff6b4",
+                    "primary-container": "#006633",
+                    "on-primary-container": "#8ce1a1",
+                    "on-primary": "#ffffff",
+                    "secondary-fixed-dim": "#c8c8b0",
+                    "on-error-container": "#93000a",
+                    "surface-dim": "#dcd9d9",
+                    "inverse-on-surface": "#f3f0ef",
+                    "error-container": "#ffdad6",
+                    "tertiary": "#553c00",
+                    "primary-fixed-dim": "#84d999",
+                    "on-error": "#ffffff",
+                    "inverse-primary": "#84d999",
+                    "on-secondary-container": "#636451",
+                    "surface-container-low": "#f6f3f2",
+                    "tertiary-container": "#735200",
+                    "surface-variant": "#e5e2e1",
+                    "surface": "#fcf9f8",
+                    "secondary": "#5e604d",
+                    "on-tertiary-fixed-variant": "#5d4200",
+                    "outline-variant": "#bfc9bd",
+                    "surface-container-high": "#eae7e7",
+                    "surface-bright": "#fcf9f8",
+                    "background": "#fcf9f8",
+                    "on-background": "#1c1b1b",
+                    "secondary-fixed": "#e4e4cc"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "gutter": "24px",
+                    "section-gap": "80px",
+                    "margin-desktop": "40px",
+                    "margin-mobile": "16px",
+                    "base": "8px",
+                    "container-max": "1280px"
+            },
+            "fontFamily": {
+                    "headline-md-mobile": ["Playfair Display"],
+                    "display-lg-mobile": ["Playfair Display"],
+                    "label-caps": ["Inter"],
+                    "headline-md": ["Playfair Display"],
+                    "title-sm": ["Inter"],
+                    "body-md": ["Inter"],
+                    "display-lg": ["Playfair Display"]
+            },
+            "fontSize": {
+                    "headline-md-mobile": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                    "display-lg-mobile": ["32px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                    "label-caps": ["12px", {"lineHeight": "1.0", "letterSpacing": "0.1em", "fontWeight": "700"}],
+                    "headline-md": ["32px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                    "title-sm": ["18px", {"lineHeight": "1.5", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                    "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .active-nav-border {
+            border-bottom: 2px solid #004b24;
+        }
+        .text-shadow-sm {
+            text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+    </style>
+    <!-- Core Application References -->
+    <link rel="stylesheet" href="app.css"/>
+    <script src="app.js"></script>
+</head>
+<body class="bg-background text-on-surface font-body-md selection:bg-primary-container selection:text-on-primary-container">
+    <!-- TopNavBar -->
+    <header class="bg-surface sticky top-0 z-50 flex justify-between items-center w-full px-margin-desktop py-base max-w-container-max mx-auto border-b border-outline-variant/30">
+        <div class="flex items-center gap-8">
+            <a href="index.html" class="font-display-lg text-[24px] text-primary tracking-tight">Heritage Guild</a>
+            <nav class="hidden md:flex items-center gap-6">
+                <a class="text-on-surface-variant font-body-md text-body-md hover:text-primary transition-colors duration-300" href="discovery.html?category=Pottery">Pottery</a>
+                <a class="text-on-surface-variant font-body-md text-body-md hover:text-primary transition-colors duration-300" href="discovery.html?category=Textiles">Textiles</a>
+                <a class="text-on-surface-variant font-body-md text-body-md hover:text-primary transition-colors duration-300" href="discovery.html?category=Leather">Leather</a>
+                <a class="text-primary font-body-md text-body-md hover:text-primary transition-colors duration-300 active-nav-border pb-1" href="artisan.html">Artisans</a>
+                <a class="text-on-surface-variant font-body-md text-body-md hover:text-primary transition-colors duration-300" href="discovery.html">Collections</a>
+            </nav>
+        </div>
+        <div class="flex items-center gap-4">
+            <div class="relative hidden lg:block">
+                <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline">search</span>
+                <input id="store-search-input" class="pl-10 pr-4 py-2 bg-surface-container-low border-none rounded-full text-body-md focus:ring-2 focus:ring-primary w-64" placeholder="Search crafts..." type="text"/>
+            </div>
+            <div class="flex items-center gap-3">
+                <button class="material-symbols-outlined p-2 text-on-surface-variant hover:bg-surface-container rounded-full transition-all" data-icon="account_circle">account_circle</button>
+                <button class="material-symbols-outlined p-2 text-on-surface-variant hover:bg-surface-container rounded-full transition-all relative" data-icon="shopping_bag">shopping_bag</button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Banner Section -->
+        <section class="relative h-[614px] min-h-[500px] w-full overflow-hidden">
+            <img class="absolute inset-0 w-full h-full object-cover" alt="Master artisan painting clay" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCNB8wSlJ7rPUYHzqbaBzLHdaS1VAH8wN4LUPk0zA8905u66Wlk19brAHthv8Z-A4ma9KD6TIHeLOU34H8HNzvY55Q9ObBaO0hc9WQouxBrayGXDT-98dsZIrECTre2Ef8Aki2CBPnBd6r_n9P6ex-2xDatsViKPZ5fiAqrXoeA0-QYgpBl28NoSDKBh7KQYX2lX17EUmaTUjy6nCQ7Tc7mSIIPlPZn0BwlLihmictAwVOd9p00Bwx4dIxrWPA9CUOdPGNi52zFztY"/>
+            <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
+            <div class="absolute bottom-0 left-0 w-full px-margin-desktop py-section-gap max-w-container-max mx-auto flex flex-col md:flex-row md:items-end justify-between z-10">
+                <div class="text-white">
+                    <div class="flex items-center gap-3 mb-4">
+                        <span class="bg-tertiary text-tertiary-fixed px-3 py-1 rounded-full font-label-caps text-label-caps">Multan, Pakistan</span>
+                        <div class="flex items-center gap-1 text-tertiary-fixed">
+                            <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+                            <span id="follow-rating-text" class="font-label-caps text-label-caps">4.9 (128 Reviews)</span>
+                        </div>
+                    </div>
+                    <h2 class="font-display-lg text-[48px] font-bold mb-2">Multan Ceramics</h2>
+                    <p class="font-title-sm text-title-sm max-w-xl text-white/90">Curated Blue Pottery from the heart of Punjab, preserving a 400-year-old legacy.</p>
+                </div>
+                <div class="mt-8 md:mt-0 flex gap-4">
+                    <button id="follow-btn" class="bg-primary text-white px-8 py-4 rounded-lg font-title-sm hover:bg-primary-container transition-all flex items-center gap-2">
+                        <span id="follow-icon" class="material-symbols-outlined">favorite</span>
+                        <span id="follow-text">Follow Artisan</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Artisan Bio & Badges -->
+        <section class="max-w-container-max mx-auto px-margin-desktop py-section-gap grid grid-cols-1 md:grid-cols-12 gap-gutter">
+            <div class="md:col-span-7">
+                <h3 class="font-label-caps text-label-caps text-primary mb-4">The Artisan Story</h3>
+                <h4 class="font-headline-md text-headline-md mb-6">A Legacy Painted in Cobalt</h4>
+                <div class="space-y-4 text-on-surface-variant leading-relaxed">
+                    <p>For four generations, the Ahmad family has stood as guardians of the Kashi-Kari tradition in Multan. What began in a small courtyard in the old city has blossomed into a globally recognized studio that remains true to its roots.</p>
+                    <p>Every piece at Multan Ceramics is hand-thrown on a traditional kick wheel and painted by master calligraphers. We use indigenous clay mixed with quartz and feldspar, ensuring that each vessel is not just a decorative item, but a piece of Pakistani history that will last for centuries.</p>
+                </div>
+                <div class="mt-10 flex flex-wrap gap-4">
+                    <div class="flex items-center gap-4 p-4 bg-secondary-fixed rounded-xl border border-outline-variant">
+                        <div class="bg-primary-container text-on-primary-container p-3 rounded-full">
+                            <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">verified</span>
+                        </div>
+                        <div>
+                            <p class="font-title-sm text-title-sm">Verified Master Artisan</p>
+                            <p class="font-label-caps text-[10px] uppercase tracking-widest text-on-secondary-fixed-variant">UNESCO Craft Recognition</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-4 p-4 bg-tertiary-fixed rounded-xl border border-outline-variant">
+                        <div class="bg-tertiary-container text-on-tertiary-container p-3 rounded-full">
+                            <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">volunteer_activism</span>
+                        </div>
+                        <div>
+                            <p class="font-title-sm text-title-sm">Social Impact Seller</p>
+                            <p class="font-label-caps text-[10px] uppercase tracking-widest text-on-tertiary-fixed-variant">Fair Wage Certified</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="md:col-start-9 md:col-span-4 relative">
+                <div class="aspect-[4/5] rounded-2xl overflow-hidden shadow-sm">
+                    <img class="w-full h-full object-cover" alt="Master Ahmad portrait" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBTGLB1dUEIeSNVyqR6TEJjliF6IoN4s9o783CwJFJ8Ol3KbAiRn-CbyZFop9WsGTnR6KlV5R4VvHO5_Q_CPwpgV_RyyKvA_A6n8gme_JW-izB8XfRK7XY8maHe84esz4RYeS9beaSbcpqImB_Uo9P-RoNO2c8TBJ9FwrJF8ULznq39z9Gjgwk0DRarEUAcj7ESvC00SUIu22_RbNXn0Aa9B6N52pz1eyIhcopAblqeC9FJpaImb-36pjuRF_WFjgobkAVfuuDIOH4"/>
+                </div>
+                <div class="absolute -bottom-6 -left-6 bg-surface-container-lowest p-6 rounded-xl shadow-xl max-w-[200px]">
+                    <p class="font-display-lg text-primary text-[32px] font-bold">25+</p>
+                    <p class="font-label-caps text-on-surface-variant text-[10px]">Years of Experience in Traditional Glazing</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Store Navigation & Search -->
+        <section class="bg-surface-container-low border-y border-outline-variant py-4 sticky top-[64px] z-40">
+            <div class="max-w-container-max mx-auto px-margin-desktop flex flex-col md:flex-row items-center justify-between gap-4">
+                <div id="artisan-tabs" class="flex items-center gap-8 overflow-x-auto w-full md:w-auto no-scrollbar">
+                    <button data-tab="all" class="font-label-caps text-primary border-b-2 border-primary pb-1 whitespace-nowrap">All Products</button>
+                    <button data-tab="Vases" class="font-label-caps text-on-surface-variant hover:text-primary transition-colors pb-1 whitespace-nowrap">Vases</button>
+                    <button data-tab="Plates" class="font-label-caps text-on-surface-variant hover:text-primary transition-colors pb-1 whitespace-nowrap">Plates</button>
+                    <button data-tab="Tiles" class="font-label-caps text-on-surface-variant hover:text-primary transition-colors pb-1 whitespace-nowrap">Tiles</button>
+                    <button data-tab="Tableware" class="font-label-caps text-on-surface-variant hover:text-primary transition-colors pb-1 whitespace-nowrap">Tableware</button>
+                </div>
+                <div class="relative w-full md:w-80">
+                    <span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-outline">search</span>
+                    <input id="artisan-search-input" class="w-full pl-4 pr-10 py-2 border-outline border rounded-lg bg-surface text-body-md focus:ring-1 focus:ring-primary focus:border-primary" placeholder="Search in this store..." type="text"/>
+                </div>
+            </div>
+        </section>
+
+        <!-- Product Grid -->
+        <section class="max-w-container-max mx-auto px-margin-desktop py-section-gap">
+            <div id="artisan-product-grid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-x-gutter gap-y-12">
+                <!-- Products loaded dynamically -->
+            </div>
+            <!-- Empty State -->
+            <div id="artisan-empty" class="hidden text-center py-16 text-on-surface-variant bg-surface-container-low rounded-xl">
+                <span class="material-symbols-outlined text-4xl text-outline mb-2">search_off</span>
+                <p class="font-body-md">No products found in this category.</p>
+            </div>
+        </section>
+
+        <!-- Social Proof / Reviews -->
+        <section class="bg-surface-container py-section-gap">
+            <div class="max-w-container-max mx-auto px-margin-desktop">
+                <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+                    <div>
+                        <h3 class="font-label-caps text-label-caps text-primary mb-2">Artisan Reviews</h3>
+                        <h4 class="font-headline-md text-headline-md">Trusted by Collectors</h4>
+                    </div>
+                    <div class="flex items-center gap-6">
+                        <div class="text-right">
+                            <p class="font-display-lg text-primary text-[32px] font-bold leading-none">4.9</p>
+                            <p class="font-label-caps text-on-surface-variant mt-1">Global Rating</p>
+                        </div>
+                        <div class="h-12 w-[1px] bg-outline-variant"></div>
+                        <div class="text-right">
+                            <p class="font-display-lg text-primary text-[32px] font-bold leading-none">100%</p>
+                            <p class="font-label-caps text-on-surface-variant mt-1">Delivery Success</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+                    <div class="bg-surface p-8 rounded-2xl shadow-sm border border-outline-variant/30">
+                        <div class="flex gap-1 text-tertiary mb-4">
+                            <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+                            <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+                            <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+                            <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+                            <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+                        </div>
+                        <p class="font-body-md text-on-surface-variant mb-6 italic">"The craftsmanship is unparalleled. You can feel the weight of history in these ceramics. The packaging was also incredibly secure for international shipping to London."</p>
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-full bg-secondary-container flex items-center justify-center font-bold text-on-secondary-container">EH</div>
+                            <div>
+                                <p class="font-title-sm text-[14px]">Eleanor H.</p>
+                                <p class="font-label-caps text-[10px] text-outline">Verified Buyer • UK</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-surface p-8 rounded-2xl shadow-sm border border-outline-variant/30">
+                        <div class="flex gap-1 text-tertiary mb-4">
+                            <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+                            <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+                            <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+                            <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+                            <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+                        </div>
+                        <p class="font-body-md text-on-surface-variant mb-6 italic">"Simply stunning. I bought a set of tiles for my kitchen backsplash and they have become the focal point of my entire home. Thank you for preserving this art."</p>
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-full bg-secondary-container flex items-center justify-center font-bold text-on-secondary-container">ZA</div>
+                            <div>
+                                <p class="font-title-sm text-[14px]">Zainab A.</p>
+                                <p class="font-label-caps text-[10px] text-outline">Verified Buyer • Pakistan</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-surface p-8 rounded-2xl shadow-sm border border-outline-variant/30">
+                        <div class="flex gap-1 text-tertiary mb-4">
+                            <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+                            <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+                            <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+                            <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+                            <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">star</span>
+                        </div>
+                        <p class="font-body-md text-on-surface-variant mb-6 italic">"A true masterpiece. I communicated with the artisan via WhatsApp to customize a vase and the process was so personal and professional. Highly recommended."</p>
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-full bg-secondary-container flex items-center justify-center font-bold text-on-secondary-container">MK</div>
+                            <div>
+                                <p class="font-title-sm text-[14px]">Marc K.</p>
+                                <p class="font-label-caps text-[10px] text-outline">Verified Buyer • Germany</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-secondary-fixed w-full py-section-gap px-margin-desktop grid grid-cols-1 md:grid-cols-4 gap-gutter max-w-container-max mx-auto text-on-secondary-fixed-variant border-t border-outline-variant">
+        <div class="col-span-1 md:col-span-1">
+            <h2 class="font-headline-md text-headline-md text-on-secondary-fixed mb-6">Heritage Guild</h2>
+            <p class="font-body-md mb-6">Supporting Pakistani Artisans and bringing ancestral craftsmanship to the modern world.</p>
+            <div class="flex gap-4">
+                <span class="material-symbols-outlined cursor-pointer hover:text-primary transition-colors">public</span>
+                <span class="material-symbols-outlined cursor-pointer hover:text-primary transition-colors">share</span>
+            </div>
+        </div>
+        <div class="flex flex-col gap-3">
+            <p class="font-label-caps text-on-secondary-fixed mb-2">Shop Categories</p>
+            <a class="hover:text-primary hover:underline transition-all" href="discovery.html?category=Pottery">Blue Pottery</a>
+            <a class="hover:text-primary hover:underline transition-all" href="discovery.html?category=Textiles">Block Print Textiles</a>
+            <a class="hover:text-primary hover:underline transition-all" href="discovery.html?category=Leather">Traditional Leather</a>
+        </div>
+        <div class="flex flex-col gap-3">
+            <p class="font-label-caps text-on-secondary-fixed mb-2">Service &amp; Support</p>
+            <a class="hover:text-primary hover:underline transition-all font-bold text-on-secondary-fixed" href="#">JazzCash &amp; EasyPaisa Accepted</a>
+            <a class="hover:text-primary hover:underline transition-all" href="#">Worldwide Shipping</a>
+            <a class="hover:text-primary hover:underline transition-all" href="buyer-dashboard.html">Buyer Dashboard</a>
+            <a class="hover:text-primary hover:underline transition-all" href="vendor-portal.html">Artisan Portal</a>
+        </div>
+        <div class="flex flex-col gap-3">
+            <p class="font-label-caps text-on-secondary-fixed mb-2">Newsletter</p>
+            <p class="font-body-md mb-4">Join our list for exclusive artisan stories and new collection drops.</p>
+            <div class="flex">
+                <input class="bg-surface/50 border-none rounded-l-lg p-2 w-full focus:ring-1 focus:ring-primary text-white" placeholder="Email address" type="email"/>
+                <button class="bg-primary text-white px-4 rounded-r-lg font-label-caps text-[10px]">JOIN</button>
+            </div>
+        </div>
+        <div class="col-span-1 md:col-span-4 pt-12 border-t border-on-secondary-fixed-variant/20 flex justify-between items-center">
+            <p class="font-label-caps text-[10px]">© 2026 Heritage Guild. Supporting Pakistani Artisans.</p>
+        </div>
+    </footer>
+
+    <!-- WhatsApp FAB -->
+    <a class="fixed bottom-8 right-8 bg-[#25D366] text-white p-4 rounded-full shadow-2xl flex items-center justify-center group hover:scale-110 transition-transform z-50" href="https://wa.me/923001234567" target="_blank">
+        <svg class="w-8 h-8 fill-current" viewbox="0 0 24 24">
+            <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.246 2.248 3.484 5.232 3.484 8.412-.003 6.557-5.338 11.892-11.893 11.892-1.997-.001-3.951-.5-5.688-1.448l-6.309 1.656zm6.224-3.82c1.516.903 3.109 1.397 4.756 1.399 5.433 0 9.854-4.42 9.856-9.852 0-2.63-1.022-5.101-2.877-6.958-1.855-1.856-4.326-2.877-6.957-2.877-5.433 0-9.854 4.42-9.856 9.852-.001 2.031.527 4.022 1.53 5.776l-1.012 3.705 3.791-.994z"></path>
+        </svg>
+    </a>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const artisanName = "Multan Ceramics";
+            let activeTab = "all";
+            let searchQuery = "";
+
+            const followBtn = document.getElementById("follow-btn");
+            const followIcon = document.getElementById("follow-icon");
+            const followText = document.getElementById("follow-text");
+            const productGrid = document.getElementById("artisan-product-grid");
+            const emptyState = document.getElementById("artisan-empty");
+            const localSearch = document.getElementById("artisan-search-input");
+            const headerSearch = document.getElementById("store-search-input");
+
+            // Follow Logic
+            function updateFollowUI() {
+                const followed = getFollowedArtisans();
+                const isFollowing = followed.includes(artisanName);
+                if (isFollowing) {
+                    followBtn.classList.remove("bg-primary");
+                    followBtn.classList.add("bg-[#e1e1c9]", "text-primary", "border", "border-primary");
+                    followText.innerText = "Following";
+                    followIcon.innerText = "check";
+                } else {
+                    followBtn.classList.add("bg-primary");
+                    followBtn.classList.remove("bg-[#e1e1c9]", "text-primary", "border", "border-primary");
+                    followText.innerText = "Follow Artisan";
+                    followIcon.innerText = "favorite";
+                }
+            }
+
+            followBtn.addEventListener("click", () => {
+                let followed = getFollowedArtisans();
+                const idx = followed.indexOf(artisanName);
+                if (idx > -1) {
+                    followed.splice(idx, 1);
+                    showToast(`Unfollowed ${artisanName}`, "info");
+                } else {
+                    followed.push(artisanName);
+                    showToast(`Following ${artisanName}!`, "success");
+                }
+                saveFollowedArtisans(followed);
+                updateFollowUI();
+            });
+
+            // Filtering and tabs logic
+            const tabs = document.querySelectorAll("#artisan-tabs button");
+            tabs.forEach(tab => {
+                tab.addEventListener("click", () => {
+                    tabs.forEach(t => {
+                        t.classList.remove("text-primary", "border-b-2", "border-primary");
+                        t.classList.add("text-on-surface-variant");
+                    });
+                    tab.classList.add("text-primary", "border-b-2", "border-primary");
+                    tab.classList.remove("text-on-surface-variant");
+                    
+                    activeTab = tab.getAttribute("data-tab");
+                    renderStoreProducts();
+                });
+            });
+
+            // Search Inputs Synchronized
+            localSearch.addEventListener("input", (e) => {
+                searchQuery = e.target.value.toLowerCase().trim();
+                headerSearch.value = e.target.value;
+                renderStoreProducts();
+            });
+
+            headerSearch.addEventListener("input", (e) => {
+                searchQuery = e.target.value.toLowerCase().trim();
+                localSearch.value = e.target.value;
+                renderStoreProducts();
+            });
+
+            function renderStoreProducts() {
+                const products = getProducts();
+                // Filter for products made by Multan Ceramics
+                let storeItems = products.filter(p => p.artisan === artisanName);
+
+                // Filter by Tab
+                if (activeTab !== "all") {
+                    storeItems = storeItems.filter(p => p.subCategory === activeTab);
+                }
+
+                // Filter by Search Query
+                if (searchQuery) {
+                    storeItems = storeItems.filter(p => 
+                        p.name.toLowerCase().includes(searchQuery) ||
+                        p.details.toLowerCase().includes(searchQuery)
+                    );
+                }
+
+                // Render Grid
+                productGrid.innerHTML = "";
+                if (storeItems.length === 0) {
+                    productGrid.classList.add("hidden");
+                    emptyState.classList.remove("hidden");
+                    return;
+                }
+
+                productGrid.classList.remove("hidden");
+                emptyState.classList.add("hidden");
+
+                storeItems.forEach(p => {
+                    const card = document.createElement("div");
+                    card.className = "group cursor-pointer animate-fade-in-up flex flex-col h-full bg-surface border border-outline-variant/30 rounded-lg overflow-hidden pb-4";
+                    
+                    card.innerHTML = `
+                        <div class="aspect-[3/4] mb-4 bg-surface-container-high rounded-t-lg overflow-hidden relative">
+                            <img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" alt="${p.name}" src="${p.image}"/>
+                            <button onclick="event.stopPropagation(); addToCart('${p.id}')" class="absolute bottom-4 right-4 bg-white/90 backdrop-blur-sm p-3 rounded-full text-primary opacity-0 translate-y-4 group-hover:opacity-100 group-hover:translate-y-0 transition-all shadow-lg flex items-center justify-center hover:scale-110 active:scale-95 duration-200">
+                                <span class="material-symbols-outlined">add_shopping_cart</span>
+                            </button>
+                        </div>
+                        <div class="px-4 flex-grow flex flex-col">
+                            <p class="font-label-caps text-[10px] text-on-surface-variant mb-1 uppercase tracking-wider">${p.subCategory}</p>
+                            <h5 class="font-title-sm text-on-surface mb-2 font-semibold group-hover:text-primary transition-colors">${p.name}</h5>
+                            <div class="flex items-center justify-between mt-auto">
+                                <span class="font-body-md font-bold text-primary">PKR ${p.price.toLocaleString()}</span>
+                                <div class="flex items-center gap-1">
+                                    <span class="material-symbols-outlined text-[14px] text-tertiary" style="font-variation-settings: 'FILL' 1;">star</span>
+                                    <span class="text-[12px] text-on-surface-variant">${p.rating}</span>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+
+                    card.addEventListener("click", () => {
+                        window.location.href = `discovery.html?search=${encodeURIComponent(p.name)}`;
+                    });
+
+                    productGrid.appendChild(card);
+                });
+            }
+
+            // Initial UI Setup
+            updateFollowUI();
+            renderStoreProducts();
+        });
+    </script>
+</body>
+</html>

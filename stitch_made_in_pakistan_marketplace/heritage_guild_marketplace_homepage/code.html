@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Heritage Guild | Modern Artisanal Luxury</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&amp;family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-primary-fixed-variant": "#005228",
+                        "surface-tint": "#0f6d39",
+                        "surface-container": "#f0eded",
+                        "error": "#ba1a1a",
+                        "on-secondary": "#ffffff",
+                        "secondary-container": "#e1e1c9",
+                        "on-primary-fixed": "#00210c",
+                        "primary": "#004b24",
+                        "on-secondary-fixed": "#1b1d0e",
+                        "surface-container-highest": "#e5e2e1",
+                        "on-secondary-fixed-variant": "#474836",
+                        "on-surface": "#1c1b1b",
+                        "surface-container-lowest": "#ffffff",
+                        "tertiary-fixed": "#ffdea6",
+                        "on-tertiary": "#ffffff",
+                        "on-surface-variant": "#3f4940",
+                        "inverse-surface": "#313030",
+                        "on-tertiary-container": "#ffc550",
+                        "outline": "#6f7a6f",
+                        "on-tertiary-fixed": "#271900",
+                        "tertiary-fixed-dim": "#f7bd48",
+                        "primary-fixed": "#9ff6b4",
+                        "primary-container": "#006633",
+                        "on-primary-container": "#8ce1a1",
+                        "on-primary": "#ffffff",
+                        "secondary-fixed-dim": "#c8c8b0",
+                        "on-error-container": "#93000a",
+                        "surface-dim": "#dcd9d9",
+                        "inverse-on-surface": "#f3f0ef",
+                        "error-container": "#ffdad6",
+                        "tertiary": "#553c00",
+                        "primary-fixed-dim": "#84d999",
+                        "on-error": "#ffffff",
+                        "inverse-primary": "#84d999",
+                        "on-secondary-container": "#636451",
+                        "surface-container-low": "#f6f3f2",
+                        "tertiary-container": "#735200",
+                        "surface-variant": "#e5e2e1",
+                        "surface": "#fcf9f8",
+                        "secondary": "#5e604d",
+                        "on-tertiary-fixed-variant": "#5d4200",
+                        "outline-variant": "#bfc9bd",
+                        "surface-container-high": "#eae7e7",
+                        "surface-bright": "#fcf9f8",
+                        "background": "#fcf9f8",
+                        "on-background": "#1c1b1b",
+                        "secondary-fixed": "#e4e4cc"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "gutter": "24px",
+                        "section-gap": "80px",
+                        "margin-desktop": "40px",
+                        "margin-mobile": "16px",
+                        "base": "8px",
+                        "container-max": "1280px"
+                    },
+                    "fontFamily": {
+                        "headline-md-mobile": ["Playfair Display"],
+                        "display-lg-mobile": ["Playfair Display"],
+                        "label-caps": ["Inter"],
+                        "headline-md": ["Playfair Display"],
+                        "title-sm": ["Inter"],
+                        "body-md": ["Inter"],
+                        "display-lg": ["Playfair Display"]
+                    },
+                    "fontSize": {
+                        "headline-md-mobile": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                        "display-lg-mobile": ["32px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                        "label-caps": ["12px", {"lineHeight": "1.0", "letterSpacing": "0.1em", "fontWeight": "700"}],
+                        "headline-md": ["32px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                        "title-sm": ["18px", {"lineHeight": "1.5", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                        "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            background-color: #fcf9f8;
+            color: #1c1b1b;
+            overflow-x: hidden;
+        }
+        .hero-gradient {
+            background: linear-gradient(to right, rgba(28, 27, 27, 0.8), rgba(28, 27, 27, 0.1));
+        }
+    </style>
+</head>
+<body class="font-body-md text-body-md">
+<!-- TopNavBar Component -->
+<nav class="bg-surface sticky top-0 z-50 flex justify-between items-center w-full px-margin-desktop py-base max-w-container-max mx-auto">
+<div class="font-display-lg text-display-lg text-primary tracking-tight">Heritage Guild</div>
+<div class="hidden md:flex gap-gutter items-center">
+<a class="text-primary border-b-2 border-primary pb-1 font-body-md text-body-md hover:text-primary transition-colors duration-300" href="#">Pottery</a>
+<a class="text-on-surface-variant font-body-md text-body-md hover:text-primary transition-colors duration-300" href="#">Textiles</a>
+<a class="text-on-surface-variant font-body-md text-body-md hover:text-primary transition-colors duration-300" href="#">Leather</a>
+<a class="text-on-surface-variant font-body-md text-body-md hover:text-primary transition-colors duration-300" href="#">Artisans</a>
+<a class="text-on-surface-variant font-body-md text-body-md hover:text-primary transition-colors duration-300" href="#">Our Story</a>
+</div>
+<div class="flex items-center gap-base">
+<button class="material-symbols-outlined p-2 text-on-surface-variant hover:text-primary transition-all">account_circle</button>
+<button class="material-symbols-outlined p-2 text-on-surface-variant hover:text-primary transition-all">shopping_bag</button>
+<button class="hidden lg:block bg-primary text-on-primary px-6 py-2 rounded font-label-caps text-label-caps">Vendor Portal</button>
+</div>
+</nav>
+<!-- Hero Section -->
+<header class="relative h-[870px] w-full overflow-hidden">
+<div class="absolute inset-0 bg-cover bg-center" data-alt="A high-end editorial photograph of a master artisan in Pakistan working on a large piece of blue pottery. The setting is a bright, sunlit courtyard with traditional architectural details. The lighting is soft and golden, emphasizing the intricate textures of the clay and the deep indigo glaze. The overall mood is peaceful and luxurious, capturing the 'Modern Heritage' aesthetic with a sophisticated and clean composition." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDQGA5lDErNRTOb3C4ianbwlTJfrsOijd1TqzS8YMLvJ7XeDwij83IjlPd6_zkweEnh6xqsquZS0jY6UCnX0MYbN-zKYz2U0s7lSAs5AyQ1GwWmstxqxm35TREj5TobpmVXMUngaKB2F0VYDNM0uJ92kQviUK87LSd5Elgrlz-S_QzxdPetu9hnUQtCe497lNdbc5wrSrv6AMBQ-wShdH9yNBaPM88kwc36Z2KAGq1Fp2IAu19hVk71ZLgCod1tfSAWER3OWcNt4nc');">
+<div class="absolute inset-0 hero-gradient flex items-center px-margin-desktop">
+<div class="max-w-2xl text-white">
+<span class="font-label-caps text-label-caps tracking-widest text-secondary-fixed mb-4 block">PREMIUM HANDCRAFTED COLLECTIONS</span>
+<h1 class="font-display-lg text-display-lg mb-6 leading-tight">The Art of <br/>the Indus</h1>
+<p class="font-body-md text-body-md mb-8 opacity-90 max-w-lg">Experience the soul of Pakistan through curated treasures. Each piece tells a story of a thousand years, reimagined for the modern global home.</p>
+<div class="flex gap-4">
+<button class="bg-primary text-on-primary px-8 py-4 rounded-lg font-title-sm text-title-sm hover:opacity-90 transition-all">Explore Collections</button>
+<button class="border border-white text-white px-8 py-4 rounded-lg font-title-sm text-title-sm hover:bg-white hover:text-primary transition-all">Meet Artisans</button>
+</div>
+</div>
+</div>
+</div>
+</header>
+<!-- Categories: Elegant Grid -->
+<section class="max-w-container-max mx-auto px-margin-desktop py-section-gap">
+<div class="flex flex-col md:flex-row justify-between items-end mb-12">
+<div>
+<h2 class="font-headline-md text-headline-md mb-2">Regional Masterpieces</h2>
+<p class="text-on-surface-variant font-body-md text-body-md">Discover heritage crafts from the heart of Pakistan's diverse provinces.</p>
+</div>
+<a class="font-label-caps text-label-caps text-primary border-b border-primary hover:opacity-70 transition-all" href="#">View All Regions</a>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<!-- Category 1 -->
+<div class="group cursor-pointer">
+<div class="aspect-[4/5] overflow-hidden rounded-xl mb-4">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" data-alt="A detailed close-up shot of Multan Blue Pottery showcasing intricate geometric and floral patterns in deep cobalt blue and turquoise. The lighting is soft and studio-quality, highlighting the glossy finish and artisanal texture. The background is a clean, neutral cream color, following a minimalist editorial style. The image feels luxurious and culturally significant, emphasizing authentic craftsmanship." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCejhLv3D0HVSjdYqVSPvM-nVftLaZ8UZaplLI2fQskd141iObALY6PhgqPTJYGOPr7cm_PjNpATmyTl9BFL_H1tRbiwbYa5sXwa6jqikoNPvG8AQy4QqPnqWvq1p4UsN8he9Zd3LFokhcPAUTcvMq15p_pP616KajEKzyume3Wsj-2KOJGV3XSUrbHGfgOW-L_71J2KOqlazV43pqtmNIbh5pdWKXqZ395lTfxpFqgKmQI_WuQ9L6Mvz6J-kG9lgkJy_wlH4WiV7w"/>
+</div>
+<h3 class="font-title-sm text-title-sm text-center">Multan Blue Pottery</h3>
+<p class="font-label-caps text-label-caps text-on-surface-variant text-center mt-1">PUNJAB PROVINCE</p>
+</div>
+<!-- Category 2 -->
+<div class="group cursor-pointer">
+<div class="aspect-[4/5] overflow-hidden rounded-xl mb-4">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" data-alt="A high-fashion editorial shot of traditional Sindhi Ajrak fabric draped elegantly over a minimalist wooden chair. The deep madder red and indigo dyes are rich and saturated, with the white block-printed patterns crisp and clear. The lighting is moody and directional, creating soft shadows that emphasize the organic texture of the hand-spun cotton. The setting is a modern, minimalist gallery space with clean lines." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBUpeE6tWqID4_dxLw8_hx9mZWmjSq9-BpaBdguLbm5zj-w3Whl1vtWq31UYThGeisXnHMY2ZlxojZQ03oTIH-4Ao7S-vOP2km589W4jcZUzUji-GmJ2SnSQLVJAR_SXVQ9Zfu1NrAte7zQP_nFQS7oVJoJ2HY3gMXJ4vOCBtCQp19J7HEYR3qfOYDHOGmslSs-umOYFIz5hM2HdJwzw_W1DCrC9cSdFA2u5mkXGH0qSGBUHkh7TJXpHvGTk8twt2qRK7q9DZNuIzw"/>
+</div>
+<h3 class="font-title-sm text-title-sm text-center">Sindhi Ajrak</h3>
+<p class="font-label-caps text-label-caps text-on-surface-variant text-center mt-1">SINDH PROVINCE</p>
+</div>
+<!-- Category 3 -->
+<div class="group cursor-pointer">
+<div class="aspect-[4/5] overflow-hidden rounded-xl mb-4">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" data-alt="A luxury product photograph of hand-stitched Peshawari leather chappals displayed on a smooth stone plinth. The leather has a rich, deep cognac patina with visible artisan stitching. The background is a soft, out-of-focus desert landscape at twilight, suggesting origin and heritage. The overall aesthetic is refined and expensive, using a palette of warm earth tones and professional high-key lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB8ESlUG8HLKtoqE-CNpPu-qLY2eDo2NkxsKOG62g3NEsxBao-2mC5YoLobvbFTa5Aab2pGAGAEzltpbsTywlI1ZfoTnap-viilZOmYcWl5YURgID4JIUmKuBVbsqg2Xnix0o_shSV_il0QRWze2F_mJAQRdjlUqSNq6Rff2u-RqIt3_MsPhWC7ieCLn-EZ14ekqJYpRHK3mdwdccDrqTQCTFpR4dZFptI7Og6T55TtrgBtCEDGWRVF6YTBan-VDCKS7UdfrXdRqT8"/>
+</div>
+<h3 class="font-title-sm text-title-sm text-center">Peshawari Leather</h3>
+<p class="font-label-caps text-label-caps text-on-surface-variant text-center mt-1">KHYBER PAKHTUNKHWA</p>
+</div>
+</div>
+</section>
+<!-- Featured Artisans: Bento Style -->
+<section class="bg-surface-container py-section-gap">
+<div class="max-w-container-max mx-auto px-margin-desktop">
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+<div class="order-2 lg:order-1">
+<span class="font-label-caps text-label-caps text-primary tracking-widest mb-4 block">MEET THE MAKERS</span>
+<h2 class="font-display-lg text-display-lg mb-6">Ustad Hafeez: The Last Master of Blue Glaze</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mb-8 leading-relaxed">
+                        In the heart of Multan, Ustad Hafeez preserves a 700-year-old lineage of ceramic art. Each stroke of his brush is a bridge to the past, using mineral dyes sourced from the very earth he walks upon. Through Heritage Guild, we bring his singular vision from his workshop to your home.
+                    </p>
+<div class="flex gap-base items-center mb-8">
+<div class="w-12 h-12 rounded-full bg-tertiary-fixed flex items-center justify-center">
+<span class="material-symbols-outlined text-tertiary" style="font-variation-settings: 'FILL' 1;">workspace_premium</span>
+</div>
+<div>
+<p class="font-title-sm text-title-sm">Certified Artisan</p>
+<p class="font-label-caps text-label-caps text-on-surface-variant uppercase">Heritage Guild Gold Seal</p>
+</div>
+</div>
+<button class="bg-primary text-on-primary px-8 py-4 rounded-lg font-title-sm text-title-sm hover:shadow-lg transition-all">Read Ustad Hafeez's Story</button>
+</div>
+<div class="order-1 lg:order-2 grid grid-cols-2 gap-gutter">
+<img class="w-full aspect-square object-cover rounded-2xl shadow-sm" data-alt="A portrait of an elderly Pakistani artisan with a kind expression and weathered hands, working at a potter's wheel. The workshop is filled with shelves of drying ceramics and natural light streaming through a high window. The mood is authentic and deeply respectful, showcasing the human element of craftsmanship in a high-end editorial photography style with soft focus backgrounds." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBcaeBrC-r1IhS0nn3zE2rMfOEMtyXFyqS_ruLDQ7jLDVoTaegoonHZmciDiTzTOdhTtGylgbKnAa2EtFNxsJcgZWU6Ed7i_Qk9IcxMJqkmjSwA1OOUjR8HaDxUkOV9v4hBcv9HSbJGwr_ot_qerLx1bm0algDb0wvXS8LcqK4uH-OEWJsdJbTC8XfFpqUReF_Ur7Bf6x6YALaJAaTh670NKAvZM18SVziI3kRZJc_cLgTSA2cfI0UErUhxTkwV6LozgsZ89CiBcsw"/>
+<img class="w-full aspect-square object-cover rounded-2xl shadow-sm translate-y-8" data-alt="Close-up of artisan hands meticulously painting a geometric design onto a ceramic vase using a traditional bamboo brush. The indigo paint is rich and glossy. The lighting is focused and warm, highlighting the precision and skill involved in the process. The image is clean and minimalist, set against a neutral, slightly textured background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDEPfw5DaUdU42ayLPaxj9bIP9Bn90aFmozpt2wnbbhUCf5mKHXJVrjA0qQLya4duJoDD6UIVruYV9xkmQxFeYhZpsjLOZkJzrLCMf_G56uklfUf2xI-k-7N9kagFLLIy_7itPzb-j_wwhLY2P7tNuVQbNQMBqKW86b8i5nvTQVU7P13Nkueoz1BzT6ritjsLIZKEippkf0qbroMZVXWSsrh6Viu07ljkqroHprNl3_-nMVOLlAWDKDz5U53jNLfZgsd9am9MI6oRI"/>
+</div>
+</div>
+</div>
+</section>
+<!-- Best Sellers: Product Grid -->
+<section class="max-w-container-max mx-auto px-margin-desktop py-section-gap">
+<div class="text-center mb-16">
+<h2 class="font-headline-md text-headline-md mb-2">The Season's Best Sellers</h2>
+<p class="text-on-surface-variant font-body-md text-body-md">Refined selections for the discerning collector.</p>
+</div>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-gutter">
+<!-- Product 1 -->
+<div class="flex flex-col group">
+<div class="relative aspect-[3/4] mb-4 overflow-hidden rounded-lg bg-surface-container-low border border-outline-variant">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A minimalist product shot of a handcrafted blue pottery vase from Multan. The vase is positioned off-center on a light wood surface. The lighting is bright and airy, creating a clean light-mode aesthetic. The background is a soft white plaster wall. The focus is sharp on the intricate hand-painted indigo patterns, making the product look high-end and luxurious." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDv9bmYPp8RgXs4p784_-IUX6StrnURECe1Vtuv4ZvfYjaT47DNCyiOvcMOkteNGKqNGel8ptwoq5015XKaev5nUb0u0ZKRWYxGyIZSHHIfLjy9_m0NP_qUhRBKuf4pQ3GD7IK0WO4YeLa_Zrd9fED_x1NgQmIrdXNPQOWDcmo7F2e3Vx5Iy00JoIRaQGKaSKb4pCaLt_09QPee_7uvaav9LGfTiGIY3MexT8DsKUkP6Tb9iYv8BLUVhxDXr4B6AvxqeEBFeDG4A6s"/>
+<button class="absolute bottom-4 right-4 bg-white text-primary p-2 rounded-full shadow-md opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined">add_shopping_cart</span>
+</button>
+</div>
+<p class="font-label-caps text-label-caps text-primary mb-1">MULTAN BLUE POTTERY</p>
+<h4 class="font-title-sm text-title-sm mb-1">Traditional Guldasta Vase</h4>
+<p class="font-body-md text-body-md font-bold">PKR 12,500</p>
+</div>
+<!-- Product 2 -->
+<div class="flex flex-col group">
+<div class="relative aspect-[3/4] mb-4 overflow-hidden rounded-lg bg-surface-container-low border border-outline-variant">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A luxurious image of a hand-blocked Sindhi Ajrak silk shawl draped over a minimalist stone sculpture. The deep reds and midnight blues are vibrant and rich. The setting is a high-end interior with soft, ambient lighting. The overall aesthetic is one of slow fashion and authentic luxury, with a focused composition that emphasizes the quality of the silk and the precision of the block printing." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBFuoPc3KDK443nN3FYG5HShXnVASYCPn0OjgiSImeVoBCwkBHVs4aq-nlCgI4R_rHQ9xgCE9Gz2gCejlBEq8p-unUK2FWO9PV6zrKDX_gOGyiCAtdm6PaCg482Zfcj-ndwYBHs2ekLsr_wRjifxp5pZJBokTieibEPcQq3eKSEio__Qo0tyHQqti06FxZ_vmPjqicz_kZPOVxm9T_1SovRrOa9AC5lEsChaMPLjHp3XOw0BAVl2FIiFmRwtNdq_Tz2G349TPrHtdk"/>
+<button class="absolute bottom-4 right-4 bg-white text-primary p-2 rounded-full shadow-md opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined">add_shopping_cart</span>
+</button>
+</div>
+<p class="font-label-caps text-label-caps text-primary mb-1">SINDHI TEXTILES</p>
+<h4 class="font-title-sm text-title-sm mb-1">Premium Silk Ajrak Shawl</h4>
+<p class="font-body-md text-body-md font-bold">PKR 18,900</p>
+</div>
+<!-- Product 3 -->
+<div class="flex flex-col group">
+<div class="relative aspect-[3/4] mb-4 overflow-hidden rounded-lg bg-surface-container-low border border-outline-variant">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A crisp product shot of a pair of hand-crafted Peshawari leather chappals in a deep oxblood color. The shoes are presented on a minimalist platform with sharp, clean lighting that reveals the fine texture of the premium leather and the evenness of the hand-stitching. The mood is modern yet rooted in tradition, following a high-end boutique aesthetic with neutral tones." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC07zWNHk_3uLNOlxbs-IO12h4AUEaBXYNP9Af8rROkEGc6zLNfzVXwe_Rc7igt9BmSXcRAnrZBX5A95ijH-eT_kw0BgByS5QLFevcEqN40_2xMSufU18vhT9k7fUnmcm2vVmzHxsdiV1tmSRmdNZGhF7MxgPx-hhpQJBo_ndvasDwCBOXr0eexvLobDbxfaIv06r-rKo6U32uACvqdoam36plhZtYrqdaYUgme0TZOEPlgyx23Vxnx3g3iLIyF8YpEbrXsIeij_bM"/>
+<button class="absolute bottom-4 right-4 bg-white text-primary p-2 rounded-full shadow-md opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined">add_shopping_cart</span>
+</button>
+</div>
+<p class="font-label-caps text-label-caps text-primary mb-1">PESHAWARI CRAFT</p>
+<h4 class="font-title-sm text-title-sm mb-1">Signature Oxblood Chappal</h4>
+<p class="font-body-md text-body-md font-bold">PKR 8,500</p>
+</div>
+<!-- Product 4 -->
+<div class="flex flex-col group">
+<div class="relative aspect-[3/4] mb-4 overflow-hidden rounded-lg bg-surface-container-low border border-outline-variant">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A beautiful editorial photograph of an embroidered Pashmina shawl from Kashmir, showcasing extremely fine needlework in intricate floral motifs. The shawl is folded neatly on a textured linen surface. The lighting is soft and diffused, creating a serene and high-end feel. The palette is composed of soft creams and muted earth tones, emphasizing the premium quality and delicate nature of the item." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCqi2MNdlcfxar6NPOkmQbGG-D6G9uZ9-dIiiAKeOmADZ2hqmIwVxSigUFO2gbKmdV9dIPEeHkjWp8NHzQEiE_uQhaEgISvEEn618HbUDtV5Xp84uSgSs86JjUFOG0f7fztaIsMO7ikfHrqJdN261CkHH5TrRYd5x2WxnsN3TZTipN5m2fTJFr7cKyJ_TwGjo7-b7Sqp2l8oWwr5Nxtb3nscM576X8sC-2FLyOY0gjrf5M0JYx7mY_8uIEQawRaMg_NzSwXgWpzpTI"/>
+<button class="absolute bottom-4 right-4 bg-white text-primary p-2 rounded-full shadow-md opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined">add_shopping_cart</span>
+</button>
+</div>
+<p class="font-label-caps text-label-caps text-primary mb-1">KASHMIRI EMBROIDERY</p>
+<h4 class="font-title-sm text-title-sm mb-1">Hand-Embroidered Pashmina</h4>
+<p class="font-body-md text-body-md font-bold">PKR 45,000</p>
+</div>
+</div>
+</section>
+<!-- Trust Markers -->
+<section class="bg-secondary-fixed py-12">
+<div class="max-w-container-max mx-auto px-margin-desktop grid grid-cols-1 md:grid-cols-4 gap-gutter text-center">
+<div class="flex flex-col items-center">
+<span class="material-symbols-outlined text-primary text-4xl mb-2">public</span>
+<p class="font-title-sm text-title-sm">Worldwide Shipping</p>
+<p class="font-body-md text-body-md text-on-secondary-fixed-variant">Crafts delivered globally in 7-10 days.</p>
+</div>
+<div class="flex flex-col items-center">
+<span class="material-symbols-outlined text-primary text-4xl mb-2">payments</span>
+<p class="font-title-sm text-title-sm">Local Payment Support</p>
+<p class="font-body-md text-body-md text-on-secondary-fixed-variant">JazzCash &amp; EasyPaisa accepted.</p>
+</div>
+<div class="flex flex-col items-center">
+<span class="material-symbols-outlined text-primary text-4xl mb-2">verified</span>
+<p class="font-title-sm text-title-sm">Authentic Guarantee</p>
+<p class="font-body-md text-body-md text-on-secondary-fixed-variant">Every piece is verified handcrafted.</p>
+</div>
+<div class="flex flex-col items-center">
+<span class="material-symbols-outlined text-primary text-4xl mb-2">forum</span>
+<p class="font-title-sm text-title-sm">Artisan Support</p>
+<p class="font-body-md text-body-md text-on-secondary-fixed-variant">Direct chat with our master makers.</p>
+</div>
+</div>
+</section>
+<!-- Newsletter -->
+<section class="max-w-container-max mx-auto px-margin-desktop py-section-gap">
+<div class="bg-primary-container rounded-3xl p-12 md:p-20 text-center relative overflow-hidden">
+<div class="relative z-10">
+<h2 class="font-headline-md text-headline-md text-on-primary-container mb-4">Heritage Stories</h2>
+<p class="text-on-primary-container opacity-80 mb-8 max-w-lg mx-auto">Subscribe to receive curated stories of artisans, exclusive previews of new collections, and a window into Pakistan's living heritage.</p>
+<form class="flex flex-col md:flex-row gap-4 max-w-md mx-auto" onsubmit="event.preventDefault(); alert('Welcome to the Guild!');">
+<input class="flex-grow bg-white/10 border-white/20 text-white placeholder:text-white/50 rounded-lg px-6 py-4 focus:ring-2 focus:ring-white outline-none" placeholder="Enter your email" type="email"/>
+<button class="bg-white text-primary px-8 py-4 rounded-lg font-title-sm text-title-sm hover:bg-secondary-fixed transition-all">Join the Guild</button>
+</form>
+</div>
+<!-- Decorative background elements -->
+<div class="absolute -top-24 -left-24 w-64 h-64 bg-on-primary-container/10 rounded-full blur-3xl"></div>
+<div class="absolute -bottom-24 -right-24 w-64 h-64 bg-on-primary-container/10 rounded-full blur-3xl"></div>
+</div>
+</section>
+<!-- Footer Component -->
+<footer class="bg-secondary-fixed w-full py-section-gap px-margin-desktop grid grid-cols-1 md:grid-cols-4 gap-gutter max-w-container-max mx-auto border-t border-outline-variant">
+<div class="col-span-1">
+<div class="font-headline-md text-headline-md text-on-secondary-fixed mb-4">Heritage Guild</div>
+<p class="text-on-secondary-fixed-variant font-body-md text-body-md mb-6">Bridging the gap between ancient craftsmanship and contemporary luxury.</p>
+</div>
+<div>
+<h4 class="font-label-caps text-label-caps text-on-secondary-fixed font-bold mb-6">SHOP</h4>
+<ul class="space-y-4">
+<li><a class="text-on-secondary-fixed-variant hover:text-primary underline transition-all" href="#">Pottery</a></li>
+<li><a class="text-on-secondary-fixed-variant hover:text-primary underline transition-all" href="#">Textiles</a></li>
+<li><a class="text-on-secondary-fixed-variant hover:text-primary underline transition-all" href="#">Leather</a></li>
+<li><a class="text-on-secondary-fixed-variant hover:text-primary underline transition-all" href="#">Home Decor</a></li>
+</ul>
+</div>
+<div>
+<h4 class="font-label-caps text-label-caps text-on-secondary-fixed font-bold mb-6">SUPPORT</h4>
+<ul class="space-y-4">
+<li><a class="text-on-secondary-fixed-variant hover:text-primary underline transition-all" href="#">JazzCash &amp; EasyPaisa Accepted</a></li>
+<li><a class="text-on-secondary-fixed-variant hover:text-primary underline transition-all" href="#">Worldwide Shipping</a></li>
+<li><a class="text-on-secondary-fixed-variant hover:text-primary underline transition-all" href="#">Privacy Policy</a></li>
+<li><a class="text-on-secondary-fixed-variant hover:text-primary underline transition-all" href="#">Contact Us</a></li>
+</ul>
+</div>
+<div>
+<h4 class="font-label-caps text-label-caps text-on-secondary-fixed font-bold mb-6">FOLLOW</h4>
+<div class="flex gap-4">
+<a class="w-10 h-10 rounded-full border border-on-secondary-fixed-variant flex items-center justify-center hover:bg-primary hover:text-white hover:border-primary transition-all" href="#">
+<span class="material-symbols-outlined text-sm">share</span>
+</a>
+<a class="w-10 h-10 rounded-full border border-on-secondary-fixed-variant flex items-center justify-center hover:bg-primary hover:text-white hover:border-primary transition-all" href="#">
+<span class="material-symbols-outlined text-sm">camera</span>
+</a>
+</div>
+<p class="mt-8 text-on-secondary-fixed-variant font-label-caps text-label-caps">© 2024 Heritage Guild. Supporting Pakistani Artisans.</p>
+</div>
+</footer>
+<!-- WhatsApp FAB -->
+<a class="fixed bottom-8 right-8 bg-[#25D366] text-white p-4 rounded-full shadow-xl hover:scale-110 transition-transform z-50 flex items-center justify-center" href="https://wa.me/923001234567" target="_blank">
+<svg fill="currentColor" height="32" viewbox="0 0 24 24" width="32" xmlns="http://www.w3.org/2000/svg"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.438 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"></path></svg>
+</a>
+<script>
+        // Micro-interaction for images
+        document.querySelectorAll('.group').forEach(item => {
+            item.addEventListener('mouseenter', () => {
+                const img = item.querySelector('img');
+                if (img) img.style.transform = 'scale(1.05)';
+            });
+            item.addEventListener('mouseleave', () => {
+                const img = item.querySelector('img');
+                if (img) img.style.transform = 'scale(1)';
+            });
+        });
+
+        // Sticky Navbar subtle shadow on scroll
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 50) {
+                nav.classList.add('shadow-sm');
+                nav.style.background = 'rgba(252, 249, 248, 0.95)';
+                nav.style.backdropFilter = 'blur(10px)';
+            } else {
+                nav.classList.remove('shadow-sm');
+                nav.style.background = '#fcf9f8';
+                nav.style.backdropFilter = 'none';
+            }
+        });
+    </script>
+</body></html>

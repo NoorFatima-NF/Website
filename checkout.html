@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <meta name="description" content="Securely complete your purchase on Heritage Guild. Supporting local Pakistani artisan communities with easy payment integrations."/>
+    <title>Checkout | Heritage Guild</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&amp;family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-error-container": "#93000a",
+                        "tertiary-fixed": "#ffdea6",
+                        "tertiary-container": "#735200",
+                        "surface-container-lowest": "#ffffff",
+                        "on-primary-fixed-variant": "#005228",
+                        "surface-container-low": "#f6f3f2",
+                        "surface-container-high": "#eae7e7",
+                        "on-secondary": "#ffffff",
+                        "primary": "#004b24",
+                        "on-tertiary-container": "#ffc550",
+                        "surface-tint": "#0f6d39",
+                        "surface-container-highest": "#e5e2e1",
+                        "on-secondary-container": "#636451",
+                        "background": "#fcf9f8",
+                        "on-surface": "#1c1b1b",
+                        "on-primary-container": "#8ce1a1",
+                        "tertiary-fixed-dim": "#f7bd48",
+                        "on-surface-variant": "#3f4940",
+                        "surface": "#fcf9f8",
+                        "primary-fixed-dim": "#84d999",
+                        "outline-variant": "#bfc9bd",
+                        "secondary-container": "#e1e1c9",
+                        "primary-container": "#006633",
+                        "error": "#ba1a1a",
+                        "on-secondary-fixed": "#1b1d0e",
+                        "surface-variant": "#e5e2e1",
+                        "surface-dim": "#dcd9d9",
+                        "inverse-on-surface": "#f3f0ef",
+                        "secondary-fixed": "#e4e4cc",
+                        "on-tertiary-fixed": "#271900",
+                        "on-primary-fixed": "#00210c",
+                        "error-container": "#ffdad6",
+                        "on-tertiary-fixed-variant": "#5d4200",
+                        "on-error": "#ffffff",
+                        "secondary": "#5e604d",
+                        "on-secondary-fixed-variant": "#474836",
+                        "outline": "#6f7a6f",
+                        "inverse-primary": "#84d999",
+                        "surface-container": "#f0eded",
+                        "inverse-surface": "#313030",
+                        "on-primary": "#ffffff",
+                        "primary-fixed": "#9ff6b4",
+                        "secondary-fixed-dim": "#c8c8b0",
+                        "on-tertiary": "#ffffff",
+                        "tertiary": "#553c00",
+                        "surface-bright": "#fcf9f8",
+                        "on-background": "#1c1b1b"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "margin-mobile": "16px",
+                        "gutter": "24px",
+                        "container-max": "1280px",
+                        "margin-desktop": "40px",
+                        "section-gap": "80px",
+                        "base": "8px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Playfair Display"],
+                        "title-sm": ["Inter"],
+                        "body-md": ["Inter"],
+                        "label-caps": ["Inter"],
+                        "display-lg": ["Playfair Display"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["32px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                        "title-sm": ["18px", {"lineHeight": "1.5", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                        "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "label-caps": ["12px", {"lineHeight": "1.0", "letterSpacing": "0.1em", "fontWeight": "700"}],
+                        "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .payment-card:hover {
+            border-color: #004b24;
+            background-color: #f6f3f2;
+        }
+        .payment-radio:checked + div {
+            border-color: #004b24;
+            background-color: #e1e1c9;
+        }
+        .dark .payment-radio:checked + div {
+            border-color: #8ce1a1;
+            background-color: #212824;
+        }
+    </style>
+    <!-- Core Application References -->
+    <link rel="stylesheet" href="app.css"/>
+    <script src="app.js"></script>
+</head>
+<body class="bg-background text-on-surface font-body-md">
+    <!-- TopNavBar -->
+    <header class="w-full top-0 sticky bg-background border-b border-outline-variant/30 z-50">
+        <div class="flex justify-between items-center px-margin-desktop py-4 max-w-container-max mx-auto">
+            <a class="font-headline-md text-headline-md text-primary tracking-tight" href="index.html">Heritage Guild</a>
+            <nav class="hidden md:flex gap-8 items-center">
+                <a class="text-on-surface-variant hover:text-primary transition-colors duration-200 font-label-caps text-label-caps" href="discovery.html">Collections</a>
+                <a class="text-on-surface-variant hover:text-primary transition-colors duration-200 font-label-caps text-label-caps" href="artisan.html">Artisans</a>
+                <a class="text-on-surface-variant hover:text-primary transition-colors duration-200 font-label-caps text-label-caps" href="index.html">Our Story</a>
+            </nav>
+            <div class="flex gap-4">
+                <button class="material-symbols-outlined text-primary" data-icon="shopping_bag">shopping_bag</button>
+                <button class="material-symbols-outlined text-primary" data-icon="account_circle">person</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-container-max mx-auto px-margin-desktop py-12">
+        <div class="flex flex-col lg:flex-row gap-gutter mt-4">
+            <!-- Left Column: Checkout Forms -->
+            <div class="flex-grow space-y-12">
+                <!-- Section Header -->
+                <div>
+                    <h1 class="font-display-lg text-display-lg mb-2">Secure Checkout</h1>
+                    <p class="text-on-surface-variant">Review your heritage pieces and select your shipping preferences.</p>
+                </div>
+                <!-- Shipping Address Section -->
+                <section class="space-y-6">
+                    <div class="flex items-center gap-3 border-b border-outline-variant/30 pb-4">
+                        <span class="material-symbols-outlined text-primary">local_shipping</span>
+                        <h2 class="font-headline-md text-headline-md">Shipping Address</h2>
+                    </div>
+                    <form id="shipping-form" onsubmit="event.preventDefault();" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="space-y-2">
+                            <label class="font-label-caps text-label-caps text-on-surface-variant">First Name</label>
+                            <input id="first-name" class="w-full bg-surface-container-low border-b border-outline p-3 focus:border-primary outline-none transition-all rounded-lg" placeholder="Enter first name" type="text" required/>
+                        </div>
+                        <div class="space-y-2">
+                            <label class="font-label-caps text-label-caps text-on-surface-variant">Last Name</label>
+                            <input id="last-name" class="w-full bg-surface-container-low border-b border-outline p-3 focus:border-primary outline-none transition-all rounded-lg" placeholder="Enter last name" type="text" required/>
+                        </div>
+                        <div class="space-y-2 md:col-span-2">
+                            <label class="font-label-caps text-label-caps text-on-surface-variant">Street Address</label>
+                            <input id="street-address" class="w-full bg-surface-container-low border-b border-outline p-3 focus:border-primary outline-none transition-all rounded-lg" placeholder="House no, Street name, Area" type="text" required/>
+                        </div>
+                        <div class="space-y-2">
+                            <label class="font-label-caps text-label-caps text-on-surface-variant">City</label>
+                            <select id="city-select" class="w-full bg-surface-container-low border-b border-outline p-3 focus:border-primary focus:ring-0 outline-none transition-all rounded-lg">
+                                <option value="Lahore">Lahore</option>
+                                <option value="Karachi">Karachi</option>
+                                <option value="Islamabad">Islamabad</option>
+                                <option value="Multan">Multan</option>
+                                <option value="Peshawar">Peshawar</option>
+                                <option value="Quetta">Quetta</option>
+                            </select>
+                        </div>
+                        <div class="space-y-2">
+                            <label class="font-label-caps text-label-caps text-on-surface-variant">Phone Number</label>
+                            <input id="phone-number" class="w-full bg-surface-container-low border-b border-outline p-3 focus:border-primary outline-none transition-all rounded-lg" placeholder="+92 300 0000000" type="tel" required/>
+                        </div>
+                    </form>
+                </section>
+                <!-- Payment Method Section -->
+                <section class="space-y-6">
+                    <div class="flex items-center gap-3 border-b border-outline-variant/30 pb-4">
+                        <span class="material-symbols-outlined text-primary">payments</span>
+                        <h2 class="font-headline-md text-headline-md">Payment Method</h2>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <!-- JazzCash -->
+                        <label class="relative cursor-pointer">
+                            <input checked="" class="hidden payment-radio" name="payment-method" type="radio" value="JazzCash"/>
+                            <div class="payment-card border border-outline-variant p-6 rounded-lg text-center transition-all h-full flex flex-col items-center justify-center gap-4 bg-surface">
+                                <img alt="JazzCash" class="h-8 object-contain grayscale hover:grayscale-0 transition-all" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCB0DaAqVpwkpFv1rQhaVmdqnNkGk3RbcrdA_2Ty7H18Qn04yPbVX1mGV8B0Mqoeqp-wXLCVeUCwAcZdaCk9ytbKajCDpVbaxlb8K_bpjQaJkYOFmAub8N8UhkLrzyI8IvcxAsfu1ej3ePubhNhqZzutbEshEYZaWLvI-5A8MR_Eeo_PJARKXO_I1ByYHKUvGf0U0DKMbUzNT7bz3gLNSyDgl4K9MpDb-dLYUiP1gZ7XD-4PAcLNoYcW101xT0mnns-gafYeNAXGUk"/>
+                                <span class="font-title-sm text-title-sm">JazzCash</span>
+                            </div>
+                        </label>
+                        <!-- EasyPaisa -->
+                        <label class="relative cursor-pointer">
+                            <input class="hidden payment-radio" name="payment-method" type="radio" value="EasyPaisa"/>
+                            <div class="payment-card border border-outline-variant p-6 rounded-lg text-center transition-all h-full flex flex-col items-center justify-center gap-4 bg-surface">
+                                <img alt="EasyPaisa" class="h-8 object-contain grayscale hover:grayscale-0 transition-all" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCD5iBOqS_0lxXCtCWw5kigLA--NgiOB6Ph29FOkoaAI4AkuczBVZVPyrmAhAXSAHzvfJKDjcMNsZ57F6csgY1lZsEfOfYiDtrxhQdnhQJSwyx8VGAStD9ESwQw4LMrSuxsrYn9xm8qIsYVRM-FS4o-Y6WyJdFxgMr1JZBN-Z57OJ31Ks-DkOHIFA7ErZsT7XoYiACYlGCHrYq65nb_bcfXuriDBQAHFXijvi_x7oQvcKN-i31lJ--nvaGdukkU4kreHQQD1lutkV4"/>
+                                <span class="font-title-sm text-title-sm">EasyPaisa</span>
+                            </div>
+                        </label>
+                        <!-- Bank Transfer -->
+                        <label class="relative cursor-pointer">
+                            <input class="hidden payment-radio" name="payment-method" type="radio" value="Bank Transfer"/>
+                            <div class="payment-card border border-outline-variant p-6 rounded-lg text-center transition-all h-full flex flex-col items-center justify-center gap-4 bg-surface">
+                                <span class="material-symbols-outlined text-primary text-4xl">account_balance</span>
+                                <span class="font-title-sm text-title-sm">Bank Transfer</span>
+                            </div>
+                        </label>
+                    </div>
+                    <div class="bg-surface-container-low p-6 rounded-lg border border-outline-variant/30">
+                        <div class="flex items-center gap-2 mb-2">
+                            <span class="material-symbols-outlined text-primary text-sm">verified_user</span>
+                            <span class="font-label-caps text-label-caps text-primary font-bold">Artisan Connection Active</span>
+                        </div>
+                        <p class="text-sm text-on-surface-variant">After payment, your order details will be shared directly with our master artisans in <span class="font-bold">Multan &amp; Sindh</span> for final quality inspection.</p>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Right Column: Order Summary -->
+            <aside class="lg:w-[400px]">
+                <div class="sticky top-24 bg-surface-container-low p-8 rounded-lg border border-outline-variant shadow-sm">
+                    <h3 class="font-headline-md text-headline-md mb-8 border-b border-outline-variant pb-4">Order Summary</h3>
+                    
+                    <!-- Checkout Item List -->
+                    <div id="checkout-items-list" class="space-y-6 mb-8 max-h-[300px] overflow-y-auto custom-scrollbar pr-2">
+                        <!-- Dynamic items list -->
+                    </div>
+
+                    <!-- Totals -->
+                    <div class="space-y-4 border-t border-outline-variant pt-6">
+                        <div class="flex justify-between text-on-surface-variant">
+                            <span>Subtotal</span>
+                            <span id="subtotal-val">PKR 0</span>
+                        </div>
+                        <div class="flex justify-between text-on-surface-variant">
+                            <span>Shipping (Standard)</span>
+                            <span id="shipping-val">PKR 450</span>
+                        </div>
+                        <div class="flex justify-between text-on-surface-variant">
+                            <span>Sales Tax (17%)</span>
+                            <span id="tax-val">PKR 0</span>
+                        </div>
+                        <div class="flex justify-between pt-4 border-t border-primary text-xl font-bold text-primary">
+                            <span>Total</span>
+                            <span id="total-val">PKR 0</span>
+                        </div>
+                    </div>
+                    <!-- Action Button -->
+                    <button id="complete-order-btn" class="w-full mt-10 bg-primary text-on-primary py-5 rounded-lg font-title-sm text-title-sm hover:opacity-90 transition-all flex items-center justify-center gap-2 shadow-sm font-semibold">
+                        Complete Order
+                        <span class="material-symbols-outlined">lock</span>
+                    </button>
+                    <p class="mt-4 text-center text-xs text-on-surface-variant uppercase tracking-widest font-bold">Secured by Heritage Guild Vault</p>
+                </div>
+            </aside>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="w-full mt-section-gap bg-surface-container-low border-t border-outline-variant">
+        <div class="flex flex-col md:flex-row justify-between items-center px-margin-desktop py-12 max-w-container-max mx-auto">
+            <div class="mb-6 md:mb-0">
+                <span class="font-headline-md text-headline-md text-primary">Heritage Guild</span>
+                <p class="font-body-md text-body-md text-on-surface-variant mt-2 max-w-xs">© 2026 Heritage Guild. Honoring Pakistani Craftsmanship.</p>
+            </div>
+            <div class="flex flex-wrap justify-center gap-6">
+                <a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-colors underline-offset-4 hover:underline" href="discovery.html">Shipping Policy</a>
+                <a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-colors underline-offset-4 hover:underline" href="buyer-dashboard.html">Buyer Dashboard</a>
+                <a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-colors underline-offset-4 hover:underline" href="vendor-portal.html">Artisan Portal</a>
+                <a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-colors underline-offset-4 hover:underline" href="artisan.html">Artisans</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp FAB -->
+    <a class="fixed bottom-8 right-8 bg-[#25D366] text-white p-4 rounded-full shadow-2xl hover:scale-110 transition-transform z-[100] flex items-center justify-center" href="https://wa.me/923001234567" target="_blank">
+        <svg fill="currentColor" height="32" viewbox="0 0 24 24" width="32" xmlns="http://www.w3.org/2000/svg"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.246 2.248 3.484 5.232 3.483 8.413-.003 6.557-5.338 11.892-11.893 11.892-1.997-.001-3.951-.5-5.688-1.448l-6.308 1.654zm6.757-4.791c1.512.894 3.003 1.348 4.65 1.349 5.239 0 9.501-4.262 9.503-9.502.001-2.541-.99-4.929-2.791-6.731-1.802-1.802-4.188-2.793-6.726-2.793-5.24 0-9.503 4.263-9.505 9.503-.001 1.76.49 3.473 1.42 4.975l-1.011 3.693 3.784-.993zm10.746-6.427c-.299-.149-1.765-.87-2.034-.968-.269-.099-.464-.149-.659.149-.195.298-.754.968-.924 1.166-.17.198-.341.223-.64.074-.3-.149-1.265-.467-2.41-1.487-.89-.793-1.49-1.773-1.665-2.071-.175-.298-.019-.459.13-.608.134-.134.299-.348.449-.52.149-.174.199-.298.299-.497.099-.198.05-.372-.025-.521-.075-.149-.659-1.591-.902-2.174-.236-.568-.477-.491-.659-.5-.17-.008-.365-.01-.56-.01-.195 0-.512.074-.78.373-.268.299-1.022.998-1.022 2.435 0 1.437 1.047 2.827 1.193 3.025.146.198 2.06 3.146 4.99 4.415.697.302 1.241.483 1.665.617.7.222 1.338.19 1.841.115.56-.083 1.764-.72 2.014-1.415.25-.695.25-1.291.175-1.415-.075-.124-.27-.199-.569-.348z"></path></svg>
+    </a>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const user = getUser();
+            const cart = getCart();
+            const products = getProducts();
+
+            // Pre-fill user billing/shipping profile
+            const [firstName, ...lastNameParts] = user.name.split(" ");
+            const lastName = lastNameParts.join(" ");
+            document.getElementById("first-name").value = firstName || "";
+            document.getElementById("last-name").value = lastName || "";
+            document.getElementById("street-address").value = user.street || "";
+            document.getElementById("phone-number").value = user.phone || "";
+            if (user.city) {
+                document.getElementById("city-select").value = user.city;
+            }
+
+            // Redirect if cart is empty
+            if (cart.length === 0) {
+                showToast("Your cart is empty! Redirecting to products...", "error");
+                setTimeout(() => {
+                    window.location.href = "discovery.html";
+                }, 2000);
+                return;
+            }
+
+            // Render summary sidebar
+            const itemsList = document.getElementById("checkout-items-list");
+            const subtotalText = document.getElementById("subtotal-val");
+            const taxText = document.getElementById("tax-val");
+            const totalText = document.getElementById("total-val");
+
+            itemsList.innerHTML = "";
+            let subtotal = 0;
+
+            cart.forEach(item => {
+                const p = products.find(prod => prod.id === item.productId);
+                if (!p) return;
+
+                const itemTotal = p.price * item.quantity;
+                subtotal += itemTotal;
+
+                const itemDiv = document.createElement("div");
+                itemDiv.className = "flex gap-4 animate-fade-in-up";
+                itemDiv.innerHTML = `
+                    <div class="w-16 h-20 bg-surface-container-high rounded overflow-hidden flex-shrink-0 border border-outline-variant/20">
+                        <img alt="${p.name}" class="w-full h-full object-cover" src="${p.image}"/>
+                    </div>
+                    <div class="flex-grow flex flex-col justify-between">
+                        <div>
+                            <h4 class="font-title-sm text-sm font-semibold text-on-surface line-clamp-1">${p.name}</h4>
+                            <p class="text-on-surface-variant text-xs italic">${p.artisan} (Qty: ${item.quantity})</p>
+                        </div>
+                        <p class="font-bold text-sm text-primary">PKR ${itemTotal.toLocaleString()}</p>
+                    </div>
+                `;
+                itemsList.appendChild(itemDiv);
+            });
+
+            const shipping = 450;
+            const tax = Math.round(subtotal * 0.17);
+            const total = subtotal + shipping + tax;
+
+            subtotalText.innerText = `PKR ${subtotal.toLocaleString()}`;
+            taxText.innerText = `PKR ${tax.toLocaleString()}`;
+            totalText.innerText = `PKR ${total.toLocaleString()}`;
+
+            // Complete Order Submission Logic
+            const completeOrderBtn = document.getElementById("complete-order-btn");
+            completeOrderBtn.addEventListener("click", () => {
+                const fName = document.getElementById("first-name").value.trim();
+                const lName = document.getElementById("last-name").value.trim();
+                const street = document.getElementById("street-address").value.trim();
+                const city = document.getElementById("city-select").value;
+                const phone = document.getElementById("phone-number").value.trim();
+
+                if (!fName || !lName || !street || !phone) {
+                    showToast("Please fill in all shipping details.", "error");
+                    return;
+                }
+
+                // Payment Method Selector
+                const paymentRadio = document.querySelector('input[name="payment-method"]:checked');
+                const paymentVal = paymentRadio ? paymentRadio.value : "JazzCash";
+
+                // Map items details
+                const orderItems = cart.map(item => {
+                    const p = products.find(prod => prod.id === item.productId);
+                    return {
+                        productId: item.productId,
+                        quantity: item.quantity,
+                        name: p ? p.name : "Heritage Craft",
+                        price: p ? p.price : 0,
+                        image: p ? p.image : ""
+                    };
+                });
+
+                // Compile Order
+                const newOrderId = `HG-2026-${Math.floor(10000 + Math.random() * 90000)}`;
+                const etaStart = new Date();
+                etaStart.setDate(etaStart.getDate() + 4);
+                const etaEnd = new Date();
+                etaEnd.setDate(etaEnd.getDate() + 8);
+                const arrivalOptions = { month: 'long', day: 'numeric' };
+                const etaStr = `${etaStart.toLocaleDateString('en-US', arrivalOptions)} – ${etaEnd.toLocaleDateString('en-US', arrivalOptions)}, 2026`;
+
+                const orderObj = {
+                    orderId: newOrderId,
+                    date: new Date().toISOString().split('T')[0],
+                    items: orderItems,
+                    subtotal: subtotal,
+                    shipping: shipping,
+                    tax: tax,
+                    total: total,
+                    status: "Artisan Preparing",
+                    courier: "Leopard Courier: " + Math.floor(8000000000 + Math.random() * 1999999999),
+                    arrivalDate: etaStr,
+                    paymentMethod: paymentVal,
+                    shippingAddress: {
+                        name: `${fName} ${lName}`,
+                        street: street,
+                        city: city,
+                        phone: phone
+                    }
+                };
+
+                // Deduct balance from user wallet (simulated)
+                const userObj = getUser();
+                if (paymentVal === "JazzCash" || paymentVal === "EasyPaisa") {
+                    userObj.balance = Math.max(0, userObj.balance - total);
+                    saveUser(userObj);
+                }
+
+                // Save Order
+                const orders = getOrders();
+                orders.unshift(orderObj); // Put newest first
+                saveOrders(orders);
+
+                // Save order ID for success page
+                localStorage.setItem("hg_last_order_id", newOrderId);
+
+                // Clear Cart
+                clearCart();
+
+                showToast("Order placed successfully!", "success");
+                
+                // Redirect
+                setTimeout(() => {
+                    window.location.href = "success.html";
+                }, 1000);
+            });
+
+            // Focus highlighting for form inputs
+            document.querySelectorAll('input, select').forEach(input => {
+                input.addEventListener('focus', () => {
+                    const label = input.parentElement.querySelector('label');
+                    if (label) label.style.color = '#004b24';
+                });
+                input.addEventListener('blur', () => {
+                    const label = input.parentElement.querySelector('label');
+                    if (label) label.style.color = '#3f4940';
+                });
+            });
+
+            // Payment card selection visual logic
+            const paymentRadios = document.querySelectorAll('.payment-radio');
+            paymentRadios.forEach(radio => {
+                radio.addEventListener('change', () => {
+                    document.querySelectorAll('.payment-card').forEach(card => {
+                        card.classList.remove('bg-secondary-container', 'border-primary');
+                    });
+                    if (radio.checked) {
+                        radio.nextElementSibling.classList.add('bg-secondary-container', 'border-primary');
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>

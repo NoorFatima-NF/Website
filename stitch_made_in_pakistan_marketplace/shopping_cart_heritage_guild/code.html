@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Your Gallery - Heritage Guild</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&amp;family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+        .font-playfair {
+            font-family: 'Playfair Display', serif;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-error-container": "#93000a",
+                        "tertiary-fixed": "#ffdea6",
+                        "tertiary-container": "#735200",
+                        "surface-container-lowest": "#ffffff",
+                        "on-primary-fixed-variant": "#005228",
+                        "surface-container-low": "#f6f3f2",
+                        "surface-container-high": "#eae7e7",
+                        "on-secondary": "#ffffff",
+                        "primary": "#004b24",
+                        "on-tertiary-container": "#ffc550",
+                        "surface-tint": "#0f6d39",
+                        "surface-container-highest": "#e5e2e1",
+                        "on-secondary-container": "#636451",
+                        "background": "#fcf9f8",
+                        "on-surface": "#1c1b1b",
+                        "on-primary-container": "#8ce1a1",
+                        "tertiary-fixed-dim": "#f7bd48",
+                        "on-surface-variant": "#3f4940",
+                        "surface": "#fcf9f8",
+                        "primary-fixed-dim": "#84d999",
+                        "outline-variant": "#bfc9bd",
+                        "secondary-container": "#e1e1c9",
+                        "primary-container": "#006633",
+                        "error": "#ba1a1a",
+                        "on-secondary-fixed": "#1b1d0e",
+                        "surface-variant": "#e5e2e1",
+                        "surface-dim": "#dcd9d9",
+                        "inverse-on-surface": "#f3f0ef",
+                        "secondary-fixed": "#e4e4cc",
+                        "on-tertiary-fixed": "#271900",
+                        "on-primary-fixed": "#00210c",
+                        "error-container": "#ffdad6",
+                        "on-tertiary-fixed-variant": "#5d4200",
+                        "on-error": "#ffffff",
+                        "secondary": "#5e604d",
+                        "on-secondary-fixed-variant": "#474836",
+                        "outline": "#6f7a6f",
+                        "inverse-primary": "#84d999",
+                        "surface-container": "#f0eded",
+                        "inverse-surface": "#313030",
+                        "on-primary": "#ffffff",
+                        "primary-fixed": "#9ff6b4",
+                        "secondary-fixed-dim": "#c8c8b0",
+                        "on-tertiary": "#ffffff",
+                        "tertiary": "#553c00",
+                        "surface-bright": "#fcf9f8",
+                        "on-background": "#1c1b1b"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "margin-mobile": "16px",
+                        "gutter": "24px",
+                        "container-max": "1280px",
+                        "margin-desktop": "40px",
+                        "section-gap": "80px",
+                        "base": "8px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Playfair Display"],
+                        "title-sm": ["Inter"],
+                        "body-md": ["Inter"],
+                        "label-caps": ["Inter"],
+                        "display-lg": ["Playfair Display"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["32px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                        "title-sm": ["18px", {"lineHeight": "1.5", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                        "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "label-caps": ["12px", {"lineHeight": "1.0", "letterSpacing": "0.1em", "fontWeight": "700"}],
+                        "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-background text-on-surface">
+<!-- TopNavBar -->
+<nav class="w-full top-0 sticky bg-background border-b border-outline-variant z-50">
+<div class="flex justify-between items-center px-margin-desktop py-4 max-w-container-max mx-auto">
+<div class="font-headline-md text-headline-md text-primary tracking-tight">Heritage Guild</div>
+<div class="hidden md:flex items-center gap-8">
+<a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-colors duration-200" href="#">Collections</a>
+<a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-colors duration-200" href="#">Artisans</a>
+<a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-colors duration-200" href="#">Our Story</a>
+</div>
+<div class="flex items-center gap-6">
+<button class="hover:text-primary transition-colors duration-200"><span class="material-symbols-outlined" data-icon="shopping_bag">shopping_bag</span></button>
+<button class="hover:text-primary transition-colors duration-200"><span class="material-symbols-outlined" data-icon="person">person</span></button>
+</div>
+</div>
+</nav>
+<main class="max-w-container-max mx-auto px-margin-desktop py-12">
+<header class="mb-12">
+<h1 class="font-display-lg text-display-lg text-on-surface mb-2">Your Gallery</h1>
+<p class="font-body-md text-body-md text-on-surface-variant">Each piece selected supports sustainable livelihoods for Pakistani artisans.</p>
+</header>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+<!-- Cart Items Table -->
+<div class="lg:col-span-8">
+<div class="w-full overflow-hidden">
+<table class="w-full border-collapse">
+<thead class="border-b border-outline-variant">
+<tr>
+<th class="text-left py-4 font-label-caps text-label-caps text-on-surface-variant">Artifact</th>
+<th class="text-center py-4 font-label-caps text-label-caps text-on-surface-variant">Quantity</th>
+<th class="text-right py-4 font-label-caps text-label-caps text-on-surface-variant">Price</th>
+<th class="text-right py-4 font-label-caps text-label-caps text-on-surface-variant">Total</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant">
+<!-- Item 1: Multan Blue Pottery -->
+<tr class="group">
+<td class="py-8">
+<div class="flex items-center gap-6">
+<div class="w-24 h-32 flex-shrink-0 bg-surface-container overflow-hidden rounded-lg">
+<img alt="Multan Blue Pottery Vase" class="w-full h-full object-cover" data-alt="Close-up photograph of an authentic Multan Blue Pottery vase with intricate hand-painted floral patterns in shades of cobalt blue and white. The lighting is soft and studio-quality, highlighting the glossy glaze and artisanal texture. The background is a minimalist, warm-toned neutral cream, reflecting a modern heritage aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAJH4X81HFU25MPbVpwvTVHNaOIeKtG0CgtU2gvsAzL4MQ2HVTh-b6A0bRZnATGpNBM0K-09FTRnui3joZ69mvDFhPF3QVljCk3QzUEOhZqOvlgPX8QKj57vJ7gbRbyAWhQstTL1mC0Fn9-uxZ3lPgD7gaI1gbnmn-eq9i62AwYtVV5YrXXnFzf9lU_JIKfIifADjuKoyF48Wg-IGBKKaVqj1irt7iehksqV6A3TahKwxjkkabbIxbm_sp4kdS8wH98Aw8lszzIuh4"/>
+</div>
+<div>
+<span class="font-label-caps text-[10px] text-primary mb-1 block">MULTAN, PUNJAB</span>
+<h3 class="font-title-sm text-title-sm text-on-surface">Cerulean Motif Vase</h3>
+<p class="text-xs text-on-surface-variant mt-1">Hand-glazed Terracotta</p>
+<button class="text-xs font-bold text-error mt-4 flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined text-[14px]">close</span> REMOVE
+                                            </button>
+</div>
+</div>
+</td>
+<td class="py-8">
+<div class="flex items-center justify-center gap-4">
+<button class="w-8 h-8 flex items-center justify-center rounded-full border border-outline hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined text-sm">remove</span>
+</button>
+<span class="font-body-md text-body-md">1</span>
+<button class="w-8 h-8 flex items-center justify-center rounded-full border border-outline hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined text-sm">add</span>
+</button>
+</div>
+</td>
+<td class="py-8 text-right font-body-md text-body-md">$145.00</td>
+<td class="py-8 text-right font-title-sm text-title-sm text-primary">$145.00</td>
+</tr>
+<!-- Item 2: Ajrak Silk Scarf -->
+<tr class="group">
+<td class="py-8">
+<div class="flex items-center gap-6">
+<div class="w-24 h-32 flex-shrink-0 bg-surface-container overflow-hidden rounded-lg">
+<img alt="Ajrak Block Print Textile" class="w-full h-full object-cover" data-alt="A macro shot of traditional Ajrak block-printed silk fabric from Sindh, featuring deep madder red and indigo geometric patterns. The lighting captures the natural sheen of the silk and the intentional imperfections of hand-block printing. The style is editorial and luxurious, emphasizing the heritage craftsmanship in a contemporary, high-fashion presentation." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDplyrqh5FC8MBbtx2sCSKcC36jL78_L3LEFW_7HoOmnc7vFDzjXgtDZppzsTiygALw3y3hbprhmPtolkbu8oKnH2AYqO0UawP649J3luy1FDnv9CXtWnL3r9j-8iFj3NjJckp7rG9R0m1o4H-yoFmtoFzDnvn11UmEb-pI7irP18S_FE2q6IQ1_WNu9f39Vhdp74hG3seKQKFmxil1L_45lJdJZJcqk49-wit4Xui06eEoSBDbJ4Z_6bVaI7XLmmFGh5lWEer6dd4"/>
+</div>
+<div>
+<span class="font-label-caps text-[10px] text-primary mb-1 block">BHIT SHAH, SINDH</span>
+<h3 class="font-title-sm text-title-sm text-on-surface">Royal Ajrak Silk Wrap</h3>
+<p class="text-xs text-on-surface-variant mt-1">Indigo &amp; Madder Root Dye</p>
+<button class="text-xs font-bold text-error mt-4 flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined text-[14px]">close</span> REMOVE
+                                            </button>
+</div>
+</div>
+</td>
+<td class="py-8">
+<div class="flex items-center justify-center gap-4">
+<button class="w-8 h-8 flex items-center justify-center rounded-full border border-outline hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined text-sm">remove</span>
+</button>
+<span class="font-body-md text-body-md">1</span>
+<button class="w-8 h-8 flex items-center justify-center rounded-full border border-outline hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined text-sm">add</span>
+</button>
+</div>
+</td>
+<td class="py-8 text-right font-body-md text-body-md">$85.00</td>
+<td class="py-8 text-right font-title-sm text-title-sm text-primary">$85.00</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Mission Section -->
+<div class="mt-12 p-8 bg-secondary-container rounded-lg flex flex-col md:flex-row gap-8 items-center border border-outline-variant">
+<div class="w-16 h-16 bg-primary text-on-primary rounded-full flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined" style="font-variation-settings: 'opsz' 40;">volunteer_activism</span>
+</div>
+<div>
+<h4 class="font-title-sm text-title-sm text-on-secondary-container mb-2">The Impact of Your Choice</h4>
+<p class="font-body-md text-body-md text-on-secondary-container opacity-80">
+                            By acquiring these artifacts, you are directly funding the livelihoods of 2 independent artisan families. 10% of this purchase goes into our 'Artisan Resilience Fund', providing modern ergonomic tools and healthcare access to remote workshops in Multan and rural Sindh.
+                        </p>
+</div>
+</div>
+</div>
+<!-- Summary Sidebar -->
+<div class="lg:col-span-4 sticky top-28">
+<div class="bg-surface-container-low p-8 rounded-lg border border-outline-variant shadow-sm">
+<h2 class="font-headline-md text-2xl mb-8">Summary</h2>
+<div class="space-y-4 mb-8">
+<div class="flex justify-between font-body-md text-body-md">
+<span class="text-on-surface-variant">Subtotal</span>
+<span>$230.00</span>
+</div>
+<div class="flex justify-between font-body-md text-body-md">
+<span class="text-on-surface-variant">Sustainable Shipping</span>
+<span>$15.00</span>
+</div>
+<div class="flex justify-between font-body-md text-body-md">
+<span class="text-on-surface-variant">Authenticity Certificate</span>
+<span class="text-primary">Complimentary</span>
+</div>
+<div class="pt-4 border-t border-outline-variant flex justify-between">
+<span class="font-title-sm text-title-sm">Total</span>
+<span class="font-title-sm text-title-sm text-primary">$245.00</span>
+</div>
+</div>
+<button class="w-full bg-primary text-on-primary py-4 rounded-lg font-label-caps text-label-caps hover:bg-primary-container transition-all flex items-center justify-center gap-2 mb-4 group">
+                        SECURE CHECKOUT
+                        <span class="material-symbols-outlined text-sm group-hover:translate-x-1 transition-transform">lock</span>
+</button>
+<div class="flex items-center justify-center gap-4 py-2 opacity-60">
+<span class="material-symbols-outlined text-[20px]">verified</span>
+<span class="material-symbols-outlined text-[20px]">local_shipping</span>
+<span class="material-symbols-outlined text-[20px]">shield</span>
+</div>
+<p class="text-[11px] text-center text-on-surface-variant mt-6 uppercase tracking-widest font-bold">
+                        International Shipping via Premium Partners
+                    </p>
+</div>
+<div class="mt-6 flex flex-col gap-4">
+<div class="flex items-center gap-3 text-on-surface-variant">
+<span class="material-symbols-outlined text-primary" data-weight="fill" style="font-variation-settings: 'FILL' 1;">eco</span>
+<span class="text-xs">Eco-friendly Plastic-free Packaging</span>
+</div>
+<div class="flex items-center gap-3 text-on-surface-variant">
+<span class="material-symbols-outlined text-primary" data-weight="fill" style="font-variation-settings: 'FILL' 1;">stars</span>
+<span class="text-xs">Each piece includes a signed Artisan Story card</span>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="w-full mt-section-gap bg-surface-container-low border-t border-outline-variant">
+<div class="flex flex-col md:flex-row justify-between items-center px-margin-desktop py-12 max-w-container-max mx-auto">
+<div class="mb-8 md:mb-0">
+<div class="font-headline-md text-headline-md text-primary mb-2">Heritage Guild</div>
+<p class="font-label-caps text-label-caps text-on-surface-variant">© 2024 Heritage Guild. Honoring Pakistani Craftsmanship.</p>
+</div>
+<div class="flex flex-wrap justify-center gap-8">
+<a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-colors underline decoration-transparent hover:decoration-primary" href="#">Shipping Policy</a>
+<a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-colors underline decoration-transparent hover:decoration-primary" href="#">Terms of Service</a>
+<a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-colors underline decoration-transparent hover:decoration-primary" href="#">Artisan Certification</a>
+<a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-colors underline decoration-transparent hover:decoration-primary" href="#">Contact Us</a>
+</div>
+</div>
+</footer>
+<!-- WhatsApp Floating Action Button -->
+<a class="fixed bottom-8 right-8 w-16 h-16 bg-primary-container text-on-primary-container rounded-full shadow-lg flex items-center justify-center hover:scale-110 transition-transform z-40 group" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1; font-size: 32px;">chat</span>
+<span class="absolute right-full mr-4 bg-surface px-4 py-2 rounded shadow text-xs font-bold whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity">Speak to an Artisan</span>
+</a>
+<script>
+        // Simple micro-interaction for item quantity
+        document.querySelectorAll('button').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                if(btn.innerText.includes('add') || btn.innerText.includes('remove')) {
+                    // Logic for quantity change visualization could go here
+                }
+            });
+        });
+    </script>
+</body></html>
